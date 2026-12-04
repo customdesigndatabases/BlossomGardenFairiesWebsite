@@ -18,5 +18,4 @@ body{overflow:hidden;background:#f9efd9;color:#46351f;font-family:Georgia,"Times
 .story-cover{left:71.4%;top:20.2%;width:13.2%;height:31.5%}
 .story-buy{left:77.4%;top:51.8%;width:15.4%;height:6.4%}
 .garden-buy{left:32.8%;top:67.2%;width:16.3%;height:7.1%}
-@media(max-aspect-ratio:1685/933){.garden-stage{width:auto;height:100svh;max-width:100vw;max-height:100svh}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
