@@ -1,22 +1,27 @@
 (() => {
-  const video = document.getElementById("garden-video");
+  const animation = document.getElementById("garden-video");
   const ending = document.getElementById("garden-ending");
-  if (!video || !ending) return;
-  // The existing nine-frame garden animation is 220 ms per frame.
-  // Stop on the butterfly moment before the final title-card frame.
-  const stopAt = 1320;
-  const freeze = () => {
-    if (!video.complete || !video.naturalWidth) return;
-    const box = video.getBoundingClientRect();
-    const dpr = window.devicePixelRatio || 1;
-    ending.width = Math.max(1, Math.round(box.width * dpr));
-    ending.height = Math.max(1, Math.round(box.height * dpr));
-    const ctx = ending.getContext("2d");
-    ctx.drawImage(video, 0, 0, ending.width, ending.height);
+  if (!animation || !ending) return;
+
+  // The supplied animation has nine 220 ms frames. Frames 6 and 7 show
+  // the butterfly; frame 8 is the unwanted title-card reveal. Freeze during
+  // the butterfly moment so the title card is never shown.
+  const butterflyFrameTime = 1430;
+
+  const freezeOnButterfly = () => {
+    if (!animation.complete || !animation.naturalWidth) return;
+    const bounds = animation.getBoundingClientRect();
+    const scale = window.devicePixelRatio || 1;
+    ending.width = Math.max(1, Math.round(bounds.width * scale));
+    ending.height = Math.max(1, Math.round(bounds.height * scale));
+    const context = ending.getContext("2d");
+    if (!context) return;
+    context.drawImage(animation, 0, 0, ending.width, ending.height);
     ending.hidden = false;
-    video.hidden = true;
+    animation.hidden = true;
   };
-  const start = () => window.setTimeout(freeze, stopAt);
-  if (video.complete && video.naturalWidth) start();
-  else video.addEventListener("load", start, {once:true});
+
+  const begin = () => window.setTimeout(freezeOnButterfly, butterflyFrameTime);
+  if (animation.complete && animation.naturalWidth) begin();
+  else animation.addEventListener("load", begin, { once: true });
 })();
