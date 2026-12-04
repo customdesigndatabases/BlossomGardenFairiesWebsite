@@ -3,7 +3,7 @@ html,body{width:100%;height:100%;margin:0}
 html{scroll-behavior:auto}
 body{overflow:hidden;background:#f9efd9;color:#46351f;font-family:Georgia,"Times New Roman",serif}
 .page{width:100vw;height:100vh;height:100svh;display:flex;align-items:center;justify-content:flex-start;overflow:hidden}
-.garden-stage{position:relative;width:82vw;height:auto;max-width:82vw;max-height:100svh;margin:0;line-height:0;overflow:hidden;aspect-ratio:1685/933;flex:0 0 82vw}
+.garden-stage{position:relative;width:100vw;height:100svh;max-width:100vw;max-height:100svh;margin:0;line-height:0;overflow:hidden;aspect-ratio:auto;flex:0 0 100vw}
 .garden-art{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:fill;object-position:center}
 .rosie-animation{position:absolute;z-index:2;left:25.35%;top:32.15%;width:31.35%;height:29.35%;object-fit:cover;border-radius:3.2%;background:#382d25}
 .hotspots{position:absolute;inset:0;z-index:3}
@@ -26,5 +26,5 @@ body{overflow:hidden;background:#f9efd9;color:#46351f;font-family:Georgia,"Times
 .club-nav:hover{transform:translateY(-2px);filter:brightness(1.04)}
 .club-nav:focus-visible{outline:3px solid #8b2860;outline-offset:4px}
 .extension-sparkles{position:absolute;left:0;right:0;bottom:8%;color:#fff4ce;text-align:center;font-size:clamp(18px,2vw,30px);text-shadow:0 1px 5px rgba(50,60,30,.5)}
-@media(max-width:760px){body{overflow:auto}.page{height:auto;min-height:100svh;flex-direction:column;overflow:visible}.garden-stage{width:100vw;height:auto;max-width:100vw;max-height:none;flex-basis:auto;aspect-ratio:1685/933}.garden-art{object-fit:cover}.garden-extension{width:100vw;height:180px;flex:0 0 180px;border-left:0;border-top:2px solid rgba(214,179,111,.85);background-size:100% 100%,cover;background-position:center,center 60%}.extension-vine{top:20%;height:4%}.club-nav{top:0;flex-direction:row;width:100%;margin:0;padding:4px 6px;gap:6px;min-height:20%;height:20%}.club-icon{width:34px;height:34px;font-size:21px}.extension-sparkles{display:none}}
+@media(max-width:760px){body{overflow:hidden}.page{height:100svh;min-height:100svh;overflow:hidden}.garden-stage{width:100vw;height:100svh;max-width:100vw;max-height:100svh;flex:0 0 100vw;aspect-ratio:auto}.garden-art{object-fit:fill}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
