@@ -1,32 +1,352 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f8e9ce">
-<meta name="description" content="Welcome to Blossom Garden Fairies. Meet fairy friends, discover stories, and explore the garden.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Blossom Garden Fairies</title>
-<link rel="stylesheet" href="css/style.css?v=21">
+
+<meta name="description" content="Welcome to Blossom Garden Fairies! Discover magical fairy friends, wonderful stories, and Rosie Petalwing and Twinkle the Fairy Kitten.">
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #fff4e4;
+  color: #31552d;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+/* APPROVED FULL-WIDTH HOMEPAGE */
+
+.homepage {
+  width: 100%;
+  max-width: 1800px;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1648 / 927;
+  background: #fff0d8;
+}
+
+.homepage img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* INVISIBLE CLICKABLE AREAS */
+
+.hotspot {
+  position: absolute;
+  display: block;
+  z-index: 2;
+  cursor: pointer;
+  background: transparent;
+  border-radius: 5px;
+}
+
+.hotspot:focus-visible {
+  outline: 3px solid #d52b85;
+  outline-offset: 2px;
+}
+
+/* TOP NAVIGATION */
+
+.home-link {
+  left: 28%;
+  top: 0;
+  width: 9%;
+  height: 10%;
+}
+
+.books-link {
+  left: 37%;
+  top: 0;
+  width: 11%;
+  height: 10%;
+}
+
+.friends-link {
+  left: 48%;
+  top: 0;
+  width: 12%;
+  height: 10%;
+}
+
+.adventures-link {
+  left: 60%;
+  top: 0;
+  width: 11%;
+  height: 10%;
+}
+
+.fun-link {
+  left: 71%;
+  top: 0;
+  width: 9%;
+  height: 10%;
+}
+
+.boutique-link {
+  left: 80%;
+  top: 0;
+  width: 9%;
+  height: 10%;
+}
+
+.mail-link {
+  left: 89%;
+  top: 0;
+  width: 11%;
+  height: 10%;
+}
+
+/* FEATURED BOOK COVER */
+
+.book-cover-link {
+  left: 65%;
+  top: 28%;
+  width: 18%;
+  height: 35%;
+}
+
+/* BUY THE BOOK BUTTON */
+
+.purchase-link {
+  left: 69%;
+  top: 64%;
+  width: 23%;
+  height: 11%;
+}
+
+/* CONTENT BELOW THE MAIN ARTWORK */
+
+.content {
+  width: 100%;
+  max-width: 1100px;
+  margin: auto;
+  padding: 45px 20px;
+}
+
+.section {
+  padding: 38px 25px;
+  margin-bottom: 28px;
+  background: #fffaf0;
+  border: 1px solid #e8d4ac;
+  border-radius: 22px;
+  box-shadow: 0 8px 25px rgba(91, 65, 35, .09);
+  text-align: center;
+  scroll-margin-top: 25px;
+}
+
+.section h1,
+.section h2 {
+  color: #356032;
+  margin-top: 0;
+}
+
+.section h2 {
+  font-size: clamp(25px, 4vw, 36px);
+}
+
+.section p {
+  max-width: 720px;
+  margin: 15px auto;
+  font-size: 18px;
+  line-height: 1.8;
+  color: #5d4936;
+}
+
+.button {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 15px 32px;
+  border-radius: 40px;
+  background: linear-gradient(#f66eb4, #c72578);
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  text-decoration: none;
+  box-shadow: 0 5px 12px rgba(128, 42, 85, .2);
+  transition: transform .2s;
+}
+
+.button:hover {
+  transform: translateY(-3px);
+}
+
+footer {
+  padding: 28px 15px;
+  background: #31552d;
+  color: #fff4df;
+  text-align: center;
+  line-height: 1.8;
+}
+
+footer a {
+  color: #ffe2aa;
+}
+
+@media(max-width: 600px) {
+  .content {
+    padding: 25px 12px;
+  }
+
+  .section {
+    padding: 25px 17px;
+  }
+
+  .section p {
+    font-size: 16px;
+  }
+}
+</style>
 </head>
+
 <body>
-<main class="homepage" id="home">
-  <img class="garden-art" src="images/blossom-garden-home-locked.png" alt="Blossom Garden Fairies: the flower-covered garden arch, waterfall, pond friends, and Featured Story">
-  <div class="video-window" aria-label="Twinkle the fairy kitten's garden adventure, ending on a magical butterfly">
-    <img id="garden-video" src="images/rosie-twinkle-animation.gif" alt="A pink fairy sitting with her gray kitten in the flower garden">
-    <canvas id="garden-ending" hidden aria-label="The glowing butterfly at the end of the garden adventure"></canvas>
+
+<main>
+
+  <!-- APPROVED BLOSSOM GARDEN FAIRIES DESIGN -->
+
+  <section class="homepage" id="home">
+
+    <img
+      src="images/blossom-approved-site.webp.png"
+      alt="Blossom Garden Fairies magical garden, welcome arch, butterfly, waterfall, fairy animals and featured story"
+    >
+
+    <!-- TOP NAVIGATION -->
+
+    <a class="hotspot home-link"
+       href="#home"
+       aria-label="Home"></a>
+
+    <a class="hotspot books-link"
+       href="#featured-book"
+       aria-label="Books"></a>
+
+    <a class="hotspot friends-link"
+       href="#fairy-friends"
+       aria-label="Fairy Friends"></a>
+
+    <a class="hotspot adventures-link"
+       href="#adventures"
+       aria-label="Adventures"></a>
+
+    <a class="hotspot fun-link"
+       href="#fairy-fun"
+       aria-label="Fairy Fun"></a>
+
+    <a class="hotspot boutique-link"
+       href="#boutique"
+       aria-label="Boutique"></a>
+
+    <a class="hotspot mail-link"
+       href="#fairy-mail"
+       aria-label="Fairy Mail and Garden Fairy Club"></a>
+
+    <!-- FEATURED BOOK COVER -->
+
+    <a class="hotspot book-cover-link"
+       href="https://www.amazon.com/s?k=Rosie+Petalwing+and+Twinkle+the+Fairy+Kitten"
+       target="_blank"
+       rel="noopener"
+       aria-label="Discover Rosie Petalwing and Twinkle the Fairy Kitten"></a>
+
+    <!-- BUY THE BOOK -->
+
+    <a class="hotspot purchase-link"
+       href="https://www.amazon.com/s?k=Rosie+Petalwing+and+Twinkle+the+Fairy+Kitten"
+       target="_blank"
+       rel="noopener"
+       aria-label="Buy the Book"></a>
+
+  </section>
+
+  <!-- ADDITIONAL PAGE CONTENT -->
+
+  <div class="content">
+
+    <section class="section" id="featured-book">
+      <h2>Rosie Petalwing and Twinkle the Fairy Kitten</h2>
+
+      <p>
+        The first adventure in Blossom Garden, filled with
+        friendship, kindness, care, patience and responsibility.
+      </p>
+
+      <a class="button"
+         href="https://www.amazon.com/s?k=Rosie+Petalwing+and+Twinkle+the+Fairy+Kitten"
+         target="_blank"
+         rel="noopener">
+        Discover the Book
+      </a>
+    </section>
+
+    <section class="section" id="fairy-friends">
+      <h2>Meet the Fairy Friends</h2>
+      <p>
+        Meet the magical friends who make Blossom Garden
+        a place of imagination, kindness and friendship.
+      </p>
+    </section>
+
+    <section class="section" id="adventures">
+      <h2>Adventures in Blossom Garden</h2>
+      <p>
+        Every garden path leads to a new story,
+        a new friend and a delightful surprise.
+      </p>
+      <a class="button" href="#featured-book">
+        Explore Our First Story
+      </a>
+    </section>
+
+    <section class="section" id="fairy-fun">
+      <h2>Fairy Fun</h2>
+      <p>
+        Discover creative activities, magical ideas
+        and delightful surprises.
+      </p>
+    </section>
+
+    <section class="section" id="boutique">
+      <h2>The Fairy Boutique</h2>
+      <p>
+        Discover handmade fairy dolls, accessories
+        and special treasures.
+      </p>
+    </section>
+
+    <section class="section" id="fairy-mail">
+      <h2>Fairy Mail and Garden Fairy Club</h2>
+      <p>
+        Thank you for visiting Blossom Garden Fairies.
+        More magical surprises are coming!
+      </p>
+    </section>
+
   </div>
-  <nav class="hotspots" aria-label="Main navigation">
-    <a class="home-link" href="#home" aria-label="Home"></a>
-    <a class="friends-link" href="mailto:hello@blossomgardenfairies.com?subject=Fairy%20Friends" aria-label="Fairy Friends"></a>
-    <a class="adventures-link" href="books.html" aria-label="Adventures and books"></a>
-    <a class="fun-link" href="mailto:hello@blossomgardenfairies.com?subject=Fairy%20Fun" aria-label="Fairy Fun"></a>
-    <a class="boutique-link" href="mailto:hello@blossomgardenfairies.com?subject=Boutique" aria-label="Boutique"></a>
-    <a class="mail-link" href="mailto:hello@blossomgardenfairies.com" aria-label="Fairy Mail"></a>
-    <a class="club-link" href="club.html" aria-label="Garden Fairy Club"></a>
-    <a class="book-link" href="books.html" aria-label="Read Rosie Petalwing and Twinkle the Fairy Kitten"></a>
-    <a class="buy-link" href="https://www.amazon.com/s?k=Rosie+Petalwing+and+Twinkle+the+Fairy+Kitten" target="_blank" rel="noopener" aria-label="Buy the Book"></a>
-  </nav>
+
 </main>
-<script src="js/script.js?v=4"></script>
+
+<footer>
+  <strong>Blossom Garden Fairies</strong>
+  <p>Where Every Garden Has a Little Magic.</p>
+  <p>&copy; 2026 Blossom Garden Fairies. All rights reserved.</p>
+  <a href="#home">Return to the Garden</a>
+</footer>
+
 </body>
 </html>
