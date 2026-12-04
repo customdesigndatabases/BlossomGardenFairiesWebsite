@@ -18,7 +18,25 @@ body{overflow:hidden;background:#f8e9ce}
 .club-link{right:0;top:0;width:5%;height:8%}
 .book-link{left:65%;top:28%;width:17%;height:28%}
 .buy-link{left:67%;top:58%;width:24%;height:10%}
+
+/* Supporting pages */
+body:has(.below-garden),body.club-page{min-height:100%;height:auto;overflow:auto;background:radial-gradient(ellipse at top,#fffaf0 0%,#f8e9ce 62%,#eed9b8 100%);color:#594333;font-family:Georgia,'Times New Roman',serif}
+.below-garden{width:min(760px,calc(100% - 36px));margin:clamp(28px,7vh,76px) auto!important;padding:clamp(28px,5vw,54px);border:1px solid rgba(157,112,72,.28);border-radius:26px;background:rgba(255,252,244,.9);box-shadow:0 16px 48px rgba(91,58,30,.12);text-align:center}
+.below-garden p:first-child{text-align:left;margin:0 0 34px}
+.below-garden a,.club-back{color:#8a4168;text-decoration:none;font-weight:700}
+.below-garden a:hover,.club-back:hover{text-decoration:underline}
+.below-garden h1,.club-card h1{color:#8a4168;font-size:clamp(2rem,5vw,3rem);line-height:1.12;margin:0 auto 18px}
+.below-garden p{font-size:1.12rem;line-height:1.7}
+.below-garden p:last-child{margin-top:30px}
+.below-garden p:last-child a{display:inline-block;padding:14px 24px;border-radius:999px;background:#a94372;color:white;box-shadow:0 5px 14px rgba(137,49,94,.2)}
+.club-page{display:grid;place-items:center;padding:28px 18px}
+.club-card{width:min(620px,100%);padding:clamp(30px,6vw,58px);border:1px solid rgba(157,112,72,.28);border-radius:28px;background:rgba(255,252,244,.93);box-shadow:0 16px 48px rgba(91,58,30,.12);text-align:center}
+.club-card>div{margin-bottom:16px}
+.club-card p{font-size:1.1rem;line-height:1.7}
+.club-back{display:inline-block;margin-top:18px;padding:12px 20px;border:1px solid rgba(138,65,104,.35);border-radius:999px}
+
 @media(max-width:700px){
   .garden-art{object-fit:fill}
   .video-window{left:22.5%;top:34.1%;width:32.1%;height:29.4%}
+  .below-garden{margin:22px auto!important;padding:26px 20px}
 }
