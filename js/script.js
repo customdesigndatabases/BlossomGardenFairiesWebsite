@@ -1,48 +1,22 @@
 (() => {
-  const animation = document.getElementById("rosie-animation");
-  const ending = document.getElementById("rosie-ending");
-
-  if (!animation || !ending) return;
-
-  // The approved source animation is 9 frames long. Frame 7 is the
-  // butterfly moment; frames 8–9 move away from it and reveal the book.
-  // Freeze on frame 7 so the animation plays once and ends on the butterfly.
-  const finishOnButterflyAt = 1450;
-
-  function freezeOnButterfly() {
-    if (!animation.complete || !animation.naturalWidth) return;
-
-    const rect = animation.getBoundingClientRect();
-    const width = Math.max(1, Math.round(rect.width * window.devicePixelRatio));
-    const height = Math.max(1, Math.round(rect.height * window.devicePixelRatio));
-
-    ending.width = width;
-    ending.height = height;
-
-    const context = ending.getContext("2d");
-    const scale = Math.max(width / animation.naturalWidth, height / animation.naturalHeight);
-    const sourceWidth = width / scale;
-    const sourceHeight = height / scale;
-    const sourceX = (animation.naturalWidth - sourceWidth) / 2;
-    const sourceY = (animation.naturalHeight - sourceHeight) / 2;
-
-    context.drawImage(
-      animation,
-      sourceX, sourceY, sourceWidth, sourceHeight,
-      0, 0, width, height
-    );
-
+  const video = document.getElementById("garden-video");
+  const ending = document.getElementById("garden-ending");
+  if (!video || !ending) return;
+  // The existing nine-frame garden animation is 220 ms per frame.
+  // Stop on the butterfly moment before the final title-card frame.
+  const stopAt = 1320;
+  const freeze = () => {
+    if (!video.complete || !video.naturalWidth) return;
+    const box = video.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+    ending.width = Math.max(1, Math.round(box.width * dpr));
+    ending.height = Math.max(1, Math.round(box.height * dpr));
+    const ctx = ending.getContext("2d");
+    ctx.drawImage(video, 0, 0, ending.width, ending.height);
     ending.hidden = false;
-    animation.hidden = true;
-  }
-
-  function startOnce() {
-    window.setTimeout(freezeOnButterfly, finishOnButterflyAt);
-  }
-
-  if (animation.complete && animation.naturalWidth) {
-    startOnce();
-  } else {
-    animation.addEventListener("load", startOnce, { once: true });
-  }
+    video.hidden = true;
+  };
+  const start = () => window.setTimeout(freeze, stopAt);
+  if (video.complete && video.naturalWidth) start();
+  else video.addEventListener("load", start, {once:true});
 })();
