@@ -6,23 +6,26 @@
 <meta name="theme-color" content="#f8e9ce">
 <meta name="description" content="Step into Blossom Garden Fairies — meet the fairy friends, discover stories, and explore the garden.">
 <title>Blossom Garden Fairies</title>
-<link rel="stylesheet" href="css/style.css?v=17">
+<link rel="stylesheet" href="css/style.css?v=18">
 </head>
 <body>
 <main class="page" id="home" aria-label="Blossom Garden Fairies">
   <div class="garden-stage">
     <img class="garden-art" src="images/blossom-garden-home.png" alt="Blossom Garden Fairies — the approved garden homepage with its flower-covered arch, waterfall, fairy friends, and Featured Story">
-    <img class="rosie-animation" src="images/rosie-twinkle-animation.gif" alt="Rosie Petalwing and Twinkle the Fairy Kitten in a magical garden">
+    <img id="rosie-animation" class="rosie-animation" src="images/rosie-twinkle-animation.gif" alt="Rosie Petalwing and Twinkle the Fairy Kitten in a magical garden">
+    <canvas id="rosie-ending" class="rosie-animation" aria-label="Rosie and Twinkle with a butterfly" hidden></canvas>
     <nav class="hotspots" aria-label="Main navigation">
       <a class="hotspot nav-home" href="#home" aria-label="Home"></a>
-      <a class="hotspot nav-friends" href="#fairy-friends" aria-label="Fairy Friends"></a>
+      <a class="hotspot nav-friends" href="club.html" aria-label="Fairy Friends"></a>
       <a class="hotspot nav-adventures" href="books.html" aria-label="Adventures"></a>
-      <a class="hotspot nav-fun" href="#fairy-fun" aria-label="Fairy Fun"></a>
-      <a class="hotspot nav-boutique" href="#fairy-fun" aria-label="Boutique"></a>
+      <a class="hotspot nav-fun" href="books.html" aria-label="Fairy Fun"></a>
+      <a class="hotspot nav-boutique" href="mailto:hello@blossomgardenfairies.com?subject=Blossom%20Garden%20Boutique" aria-label="Boutique"></a>
       <a class="hotspot nav-mail" href="mailto:hello@blossomgardenfairies.com" aria-label="Fairy Mail"></a>
       <a class="hotspot story-cover" href="books.html" aria-label="Discover Rosie Petalwing and Twinkle the Fairy Kitten"></a>
       <a class="hotspot story-buy" href="https://www.amazon.com/s?k=Rosie+Petalwing+and+Twinkle+the+Fairy+Kitten" target="_blank" rel="noopener" aria-label="Find the featured book on Amazon"></a>
     </nav>
-  </div>\n</main>
+  </div>
+</main>
+<script src="js/script.js?v=2"></script>
 </body>
 </html>
