@@ -1,30 +1,20 @@
 *{box-sizing:border-box}
 html,body{width:100%;height:100%;margin:0}
-html{scroll-behavior:auto}
-body{overflow:hidden;background:#f9efd9;color:#46351f;font-family:Georgia,"Times New Roman",serif}
-.page{width:100vw;height:100vh;height:100svh;display:flex;align-items:center;justify-content:flex-start;overflow:hidden}
-.garden-stage{position:relative;width:100vw;height:100svh;max-width:100vw;max-height:100svh;margin:0;line-height:0;overflow:hidden;aspect-ratio:auto;flex:0 0 100vw}
-.garden-art{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:fill;object-position:center}
-.rosie-animation{position:absolute;z-index:2;left:25.35%;top:32.15%;width:31.35%;height:29.35%;object-fit:cover;border-radius:3.2%;background:#382d25}
+body{overflow:hidden;background:#f8e9ce}
+.homepage{position:relative;width:100vw;height:100vh;height:100svh;overflow:hidden;background:#f8e9ce}
+.garden-art{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block}
+.video-window{position:absolute;z-index:2;left:22.5%;top:34.1%;width:32.1%;height:29.4%;overflow:hidden;border-radius:3.4%;background:#33251c}
+.video-window img,.video-window canvas{display:block;width:100%;height:100%;object-fit:cover}
 .hotspots{position:absolute;inset:0;z-index:3}
-.hotspot{position:absolute;display:block;border-radius:8px;outline-offset:3px}
-.hotspot:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 5px #9b2860}
-.nav-home{left:33.1%;top:0;width:9%;height:7.1%}
-.nav-friends{left:42.5%;top:0;width:13%;height:7.1%}
-.nav-adventures{left:55.7%;top:0;width:13.5%;height:7.1%}
-.nav-fun{left:69.2%;top:0;width:12.7%;height:7.1%}
-.nav-boutique{left:81.9%;top:0;width:9.1%;height:7.1%}
-.nav-mail{left:91%;top:0;width:9%;height:7.1%}
-.story-cover{left:71.4%;top:20.2%;width:13.2%;height:31.5%}
-.story-buy{left:77.4%;top:51.8%;width:15.4%;height:6.4%}
-.garden-extension{position:relative;isolation:isolate;display:flex;flex:1 1 18vw;min-width:0;height:100svh;align-items:flex-start;justify-content:center;overflow:hidden;background-image:url("../images/blossom-garden-home.png");background-size:auto 100%;background-position:right center;background-repeat:no-repeat;border-left:0}
-.garden-extension:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(35,75,30,.08),transparent 38%)}
-.extension-vine{position:absolute;top:0;left:0;right:0;top:7.1%;height:2.2%;display:flex;align-items:center;justify-content:space-around;gap:4px;padding:0 4px;color:#b54d83;font-size:clamp(14px,1.3vw,21px);line-height:1;background:linear-gradient(180deg,rgba(255,246,224,.25),rgba(255,236,199,.08));border-bottom:1px solid rgba(178,133,69,.72);text-shadow:0 1px #fff}
-.club-nav{position:absolute;z-index:2;top:0;left:0;right:0;min-height:7.1%;height:7.1%;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:7px;width:100%;margin:0;padding:3px 5px;border:0;border-bottom:1px solid rgba(178,133,69,.72);border-radius:0;background:linear-gradient(180deg,#fff4e6 0%,#f8e9d7 100%);box-shadow:none;color:#315a2b;text-decoration:none;text-align:center;font-family:Georgia,"Times New Roman",serif;font-weight:bold;font-size:clamp(10px,.98vw,15px);line-height:1.1}
-.club-icon{display:grid;place-items:center;width:27px;height:27px;flex:0 0 27px;border-radius:50%;background:linear-gradient(#fff9e8,#f0d9a8);box-shadow:0 1px 4px rgba(80,66,36,.16);font-size:19px}
-.club-nav small{display:inline-block;padding:3px 8px;border-radius:14px;background:linear-gradient(#8eae4e,#537c30);box-shadow:0 1px 0 #426328;color:white;font-size:10px;letter-spacing:.03em}
-.club-nav:hover{transform:translateY(-2px);filter:brightness(1.04)}
-.club-nav:focus-visible{outline:3px solid #8b2860;outline-offset:4px}
-.extension-sparkles{position:absolute;left:0;right:0;bottom:8%;color:#fff4ce;text-align:center;font-size:clamp(18px,2vw,30px);text-shadow:0 1px 5px rgba(50,60,30,.5)}
-@media(max-width:760px){body{overflow:hidden}.page{height:100svh;min-height:100svh;overflow:hidden}.garden-stage{width:100vw;height:100svh;max-width:100vw;max-height:100svh;flex:0 0 100vw;aspect-ratio:auto}.garden-art{object-fit:fill}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.hotspots a{position:absolute;display:block;border-radius:8px}
+.hotspots a:focus-visible{outline:3px solid white;box-shadow:0 0 0 5px #9b2860}
+.home-link{left:28.2%;top:0;width:9%;height:8%}
+.friends-link{left:37%;top:0;width:13%;height:8%}
+.adventures-link{left:50%;top:0;width:14%;height:8%}
+.fun-link{left:64%;top:0;width:12%;height:8%}
+.boutique-link{left:76%;top:0;width:11%;height:8%}
+.mail-link{left:87%;top:0;width:8%;height:8%}
+.club-link{right:0;top:0;width:5%;height:8%}
+.book-link{left:65%;top:28%;width:17%;height:28%}
+.buy-link{left:67%;top:58%;width:24%;height:10%}
+@media(max-width:700px){.garden-art{object-fit:fill}.video-window{left:22.5%;top:34.1%;width:32.1%;height:29.4%}}
