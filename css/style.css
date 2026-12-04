@@ -1,8 +1,9 @@
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:#f9efd9;color:#46351f;font-family:Georgia,"Times New Roman",serif}
-.page{width:100%}
-.garden-stage{position:relative;width:100%;max-width:1685px;margin:0 auto;line-height:0;overflow:hidden;aspect-ratio:1685/933}
+html,body{width:100%;height:100%;margin:0}
+html{scroll-behavior:auto}
+body{overflow:hidden;background:#f9efd9;color:#46351f;font-family:Georgia,"Times New Roman",serif}
+.page{width:100vw;height:100vh;height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.garden-stage{position:relative;width:min(100vw,180.6svh);max-width:100vw;max-height:100svh;margin:0 auto;line-height:0;overflow:hidden;aspect-ratio:1685/933;flex:0 0 auto}
 .garden-art{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:fill}
 .rosie-animation{position:absolute;z-index:2;left:25.35%;top:32.15%;width:31.35%;height:29.35%;object-fit:cover;border-radius:3.2%;background:#382d25}
 .hotspots{position:absolute;inset:0;z-index:3}
@@ -17,10 +18,5 @@ body{margin:0;background:#f9efd9;color:#46351f;font-family:Georgia,"Times New Ro
 .story-cover{left:71.4%;top:20.2%;width:13.2%;height:31.5%}
 .story-buy{left:77.4%;top:51.8%;width:15.4%;height:6.4%}
 .garden-buy{left:32.8%;top:67.2%;width:16.3%;height:7.1%}
-.below-garden{max-width:1050px;margin:0 auto;padding:40px 24px 48px;text-align:center;background:#fff8e9}
-.below-garden h1{margin:0 0 12px;color:#315d29;font-size:clamp(2rem,4vw,3.2rem)}
-.below-garden p{font-size:clamp(1rem,1.8vw,1.25rem);line-height:1.6;margin:8px auto}
-.below-garden .blooming{color:#743b8c;font-style:italic;font-weight:bold}
-.below-garden a{display:inline-block;padding:12px 24px;border-radius:30px;background:#d92f78;color:#fff;text-decoration:none;font-weight:bold;box-shadow:0 3px 8px #9c6b53}
-footer{padding:20px;text-align:center;background:#315329;color:#fff5d8;font-size:14px}
-@media(max-width:600px){.below-garden{padding:24px 16px}.garden-stage{min-width:360px}}
+@media(max-aspect-ratio:1685/933){.garden-stage{width:auto;height:100svh;max-width:100vw;max-height:100svh}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
