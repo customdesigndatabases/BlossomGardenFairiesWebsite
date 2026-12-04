@@ -1,63 +1,35 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Welcome to Blossom Garden Fairies — fairy friends, adventures, stories, treasures, and delightful surprises.">
-  <title>Blossom Garden Fairies</title>
-  <link rel="stylesheet" href="css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8e8d1">
+<meta name="description" content="Enter Blossom Garden Fairies — meet the fairy friends, discover stories, and explore the garden.">
+<title>Blossom Garden Fairies</title>
+<link rel="stylesheet" href="css/style.css?v=5">
 </head>
 <body>
-
-  <main>
-<section class="hero" aria-label="Welcome to Blossom Garden">
-  <div class="hero-image-wrap">
-
-    <img src="images/blossom-garden-home-locked.png?v=3"
-         alt="Welcome to Blossom Garden Fairies">
-
-    <a class="hero-link hero-link-books"
-       href="books.html"
-       aria-label="Books"></a>
-
-  </div>
+<main class="garden" id="home" aria-label="Blossom Garden Fairies">
+  <img class="garden-art" src="images/blossom-garden-home-locked.png?v=5" alt="Blossom Garden Fairies: a flower-covered garden arch, waterfall, fairy friends, and featured story">
+  <nav class="hotspots" aria-label="Garden navigation">
+    <a class="hotspot home" href="#home" aria-label="Home"></a>
+    <a class="hotspot friends" href="#fairy-friends" aria-label="Fairy Friends"></a>
+    <a class="hotspot adventures" href="books.html" aria-label="Adventures"></a>
+    <a class="hotspot fun" href="#fairy-fun" aria-label="Fairy Fun"></a>
+    <a class="hotspot boutique" href="boutique.html" aria-label="Boutique"></a>
+    <a class="hotspot mail" href="mailto:hello@blossomgardenfairies.com" aria-label="Fairy Mail"></a>
+    <a class="hotspot featured-cover" href="books.html" aria-label="Read about Rosie Petalwing and Twinkle"></a>
+    <a class="hotspot featured-buy" href="books.html" aria-label="Buy the featured book"></a>
+  </nav>
+  <div class="remove-video-buy" aria-hidden="true"><span>✿</span><i></i><span>❀</span><i></i><span>✿</span></div>
+</main>
+<section class="below-garden" id="fairy-friends">
+  <h1>Welcome to Blossom Garden!</h1>
+  <p>Come meet the fairies, discover their stories, and find delightful surprises waiting among the flowers.</p>
+  <p class="blooming">There’s always something new blooming in Blossom Garden!</p>
+  <div id="fairy-fun" class="fairy-fun"><a href="books.html">Explore the Adventures</a></div>
 </section>
-
-    <section class="fairy-friends" id="fairy-friends">
-      <div class="section-container">
-        <p class="section-kicker">Something magical is blooming</p>
-        <h1>Meet the Blossom Garden Fairy Friends</h1>
-        <p class="section-introduction">
-          Rosie Petalwing, Finn Riverwing, and more unforgettable fairy friends
-          will soon welcome you into their own special corners of Blossom Garden.
-        </p>
-
-        <div class="fairy-card-grid">
-          <article class="fairy-card fairy-card--rosie">
-            <div class="character-space">Approved Rosie image will be placed here.</div>
-            <h2>Rosie Petalwing</h2>
-            <p>Kindness, friendship, flowers, and her sweet fairy kitten, Twinkle.</p>
-          </article>
-
-          <article class="fairy-card fairy-card--finn">
-            <div class="character-space">Approved Finn image will be placed here.</div>
-            <h2>Finn Riverwing</h2>
-            <p>Outdoor adventures, sparkling creeks, discovery, and wonderful surprises.</p>
-          </article>
-        </div>
-
-        <aside class="garden-growing">
-          <h2>The Garden Is Growing</h2>
-          <p>Please come back often to discover new adventures, stories, fairy friends, treasures, and delightful surprises waiting for you.</p>
-        </aside>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <p>&copy; <span id="current-year"></span> Blossom Garden Fairies. All rights reserved.</p>
-  </footer>
-
-  <script src="js/script.js"></script>
+<footer>© <span id="year"></span> Blossom Garden Fairies · All rights reserved</footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
 </body>
 </html>
