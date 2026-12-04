@@ -1,204 +1,28 @@
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
-  color: #3c3327;
-  background: #fff9ec;
-  font-family: Georgia, "Times New Roman", serif;
-}
-
-/* Locked homepage image: show the full image without cropping. */
-.hero {
-  width: 100%;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  overflow: hidden;
-  background: transparent;
-  }
-.main-nav {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 32px;
-  padding: 14px 20px;
-  background: #fff9ec;
-  border-bottom: 2px solid #d9cfae;
-  flex-wrap: wrap;
-}
-
-.main-nav a {
-  color: #365f2b;
-  text-decoration: none;
-  font-weight: bold;
-  font-size: 1.05rem;
-}
-
-.main-nav a:hover {
-  color: #d64f7d;
-}
-.hero img {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-.hero-image-wrap {
-  position: relative;
-  width: 100%;
-  margin: 0;
-  padding: 0;
-}
-
-.hero-link {
-  position: absolute;
-  display: block;
-  z-index: 5;
-}
-
-.hero-link-books {
- top: 2.5%;
-  left: 20.5%;
-  width: 9%;
-  height: 8%;
-}
-.fairy-friends {
-  padding: 72px 24px 64px;
-  background: #fff9ec;
-}
-
-.section-container {
-  width: min(1120px, 100%);
-  margin: 0 auto;
-  text-align: center;
-}
-
-.section-kicker {
-  margin: 0 0 10px;
-  color: #365f2b;
-  font-weight: 700;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-}
-
-.fairy-friends h1 {
-  margin: 0;
-  color: #365f2b;
-  font-size: clamp(2.2rem, 5vw, 4rem);
-}
-
-.section-introduction {
-  max-width: 780px;
-  margin: 22px auto 44px;
-  font-size: 1.2rem;
-  line-height: 1.7;
-}
-
-.fairy-card-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px;
-}
-
-.fairy-card {
-  padding: 18px 18px 30px;
-  background: #ffffff;
-  border: 1px solid #d9cfae;
-  border-radius: 28px;
-  box-shadow: 0 14px 34px rgba(74, 59, 37, 0.12);
-}
-
-.character-space {
-  display: grid;
-  min-height: 360px;
-  place-items: center;
-  padding: 24px;
-  color: #756b5e;
-  background: linear-gradient(135deg, #fff8f0, #eef5e8);
-  border: 2px dashed #9aad8d;
-  border-radius: 20px;
-  font-style: italic;
-}
-
-.fairy-card h2 {
-  margin: 22px 0 8px;
-  font-size: 2rem;
-}
-
-.fairy-card--rosie h2 {
-  color: #d64f7d;
-}
-
-.fairy-card--finn h2 {
-  color: #295aa6;
-}
-
-.fairy-card p {
-  margin: 0 auto;
-  max-width: 440px;
-  font-size: 1.08rem;
-  line-height: 1.6;
-}
-
-.garden-growing {
-  max-width: 830px;
-  margin: 42px auto 0;
-  padding: 30px;
-  color: #ffffff;
-  background: #365f2b;
-  border-radius: 24px;
-}
-
-.garden-growing h2 {
-  margin: 0 0 10px;
-  color: #fff2bd;
-  font-size: 2rem;
-}
-
-.garden-growing p {
-  margin: 0;
-  font-size: 1.12rem;
-  line-height: 1.65;
-}
-
-.site-footer {
-  padding: 24px;
-  color: #ffffff;
-  background: #294a21;
-  text-align: center;
-}
-
-.site-footer p {
-  margin: 0;
-}
-
-@media (max-width: 760px) {
-  .hero {
-    height: auto;
-  }
-
-  .hero img {
-    width: 100%;
-    height: auto;
-  }
-
-  .fairy-friends {
-    padding: 50px 16px;
-  }
-
-  .fairy-card-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .character-space {
-    min-height: 280px;
-  }
-}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f9efd9;color:#46351f;font-family:Georgia,"Times New Roman",serif}
+.garden{position:relative;width:100%;max-width:1685px;margin:0 auto;line-height:0;overflow:hidden}
+.garden-art{display:block;width:100%;height:auto}
+.hotspots{position:absolute;inset:0;z-index:2}
+.hotspot{position:absolute;display:block;border-radius:8px;cursor:pointer;outline-offset:3px}
+.hotspot:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 5px #9b2860}
+.home{left:39%;top:0;width:8%;height:7%}
+.friends{left:52%;top:0;width:13%;height:7%}
+.adventures{left:66%;top:0;width:13%;height:7%}
+.fun{left:79%;top:0;width:10%;height:7%}
+.boutique{left:89%;top:0;width:6%;height:7%}
+.mail{left:95%;top:0;width:5%;height:7%}
+.featured-cover{left:70%;top:20%;width:13%;height:31%}
+.featured-buy{left:77%;top:52%;width:16%;height:7%}
+.remove-video-buy{position:absolute;z-index:3;left:32.2%;top:67.1%;width:18.7%;height:7.1%;display:flex;align-items:center;justify-content:center;gap:8%;background:linear-gradient(180deg,#fff0c9,#f6dfa8);border:2px solid rgba(167,113,46,.38);border-radius:5px;box-shadow:0 3px 8px rgba(63,44,21,.28);color:#d84f83;font-size:clamp(12px,2vw,28px);line-height:1}
+.remove-video-buy i{display:block;width:19%;height:2px;background:#52763d;position:relative}
+.remove-video-buy i:before,.remove-video-buy i:after{content:"";position:absolute;width:10px;height:6px;background:#67924a;border-radius:100% 0 100% 0;top:-5px}
+.remove-video-buy i:after{right:0;top:2px;transform:rotate(180deg)}
+.below-garden{max-width:1050px;margin:0 auto;padding:42px 24px 48px;text-align:center;background:#fff8e9}
+.below-garden h1{margin:0 0 12px;color:#315d29;font-size:clamp(2rem,4vw,3.2rem)}
+.below-garden p{font-size:clamp(1rem,1.8vw,1.25rem);line-height:1.6;margin:8px auto}
+.below-garden .blooming{color:#743b8c;font-style:italic;font-weight:bold}
+.fairy-fun{margin-top:20px}
+.fairy-fun a{display:inline-block;padding:12px 24px;border-radius:30px;background:#d92f78;color:white;text-decoration:none;font-weight:bold;box-shadow:0 3px 8px #9c6b53}
+footer{padding:20px;text-align:center;background:#315329;color:#fff5d8;font-size:14px}
+@media(max-width:600px){.below-garden{padding:24px 16px}.remove-video-buy{border-width:1px;box-shadow:0 1px 3px rgba(63,44,21,.25)}}
