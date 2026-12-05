@@ -28,12 +28,13 @@ body {
 /* APPROVED FULL-WIDTH HOMEPAGE */
 
 .homepage {
-  /* Keep the complete approved garden visible in the first screen. */
-  width: min(100%, calc((100svh - 8px) * 1648 / 927));
-  max-width: 1800px;
+  /* Let the approved garden artwork fill the full browser width.
+     Do not limit its width based on viewport height. */
+  width: 100%;
+  max-width: none;
   height: auto;
   aspect-ratio: 1648 / 927;
-  margin: 0 auto;
+  margin: 0;
   position: relative;
   overflow: hidden;
   background: #fff0d8;
