@@ -222,9 +222,20 @@ footer a {
   <section class="homepage" id="home">
 
     <img
+      class="garden-artwork"
       src="images/blossom-approved-site.webp.png"
       alt="Blossom Garden Fairies magical garden, welcome arch, butterfly, waterfall, fairy animals and featured story"
     >
+
+    <div class="rosie-animation-frame" aria-label="Rosie and Twinkle animation">
+      <img
+        id="garden-video"
+        src="videos/rosie-twinkle-intro.gif"
+        alt="A magical butterfly flying through a sparkling garden"
+        autoplay
+      >
+      <canvas id="garden-ending" hidden aria-hidden="true"></canvas>
+    </div>
 
     <!-- TOP NAVIGATION -->
 
@@ -348,5 +359,6 @@ footer a {
   <a href="#home">Return to the Garden</a>
 </footer>
 
+<script src="js/script.js" defer></script>
 </body>
 </html>
