@@ -1,67 +1,43 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#fff5e3">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Featured Story | Blossom Garden Fairies</title>
-<meta name="description" content="Rosie Petalwing and Twinkle the Fairy Kitten — the first Blossom Garden Fairies adventure.">
 <style>
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%;width:100%}
-body{font-family:Georgia,'Times New Roman',serif;color:#42293d;background:linear-gradient(135deg,#ffe4ed,#fff8df 50%,#e4f5d7);overflow-x:hidden}
-[hidden]{display:none!important}
-/* The banner is the ORIGINAL, unchanged top strip of the approved homepage. */
-.site-banner{width:100%;position:relative;aspect-ratio:1673/78;overflow:hidden;background:#fff8f6}
-.site-banner img{position:absolute;inset:0;width:100%;height:auto;display:block}
-.nav-link{position:absolute;top:0;height:85%;display:block}
-.nav-link:focus-visible{outline:3px solid #a60b69;outline-offset:-3px}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;width:100%}
+body{background:#f9f1fa;font-family:Georgia,serif;min-height:100vh;min-height:100dvh;display:grid;place-items:center}
+.shell{width:min(100vw,calc(100dvh * 1673 / 940));max-width:1673px;aspect-ratio:1673/940;display:flex;flex-direction:column;background:linear-gradient(120deg,#ffe6ef,#fff7e5 50%,#e6f4df);overflow:hidden}
+.banner{width:100%;height:7.7%;flex:none;position:relative;overflow:hidden;background:#fff}
+.banner img{position:absolute;top:0;left:0;width:100%;height:auto;display:block}
+.nav{position:absolute;top:0;height:100%;display:block}.nav:focus-visible{outline:2px solid #9d1362;outline-offset:-2px}
 .home{left:28.6%;width:8%}.friends{left:37.1%;width:10.6%}.adventures{left:48.2%;width:10.8%}.fun{left:59.3%;width:9.5%}.boutique{left:69.3%;width:9.3%}.mail{left:79.1%;width:8.1%}.club{left:87.6%;width:11.9%}
-main{height:calc(100dvh - 100vw * 78 / 1673);min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(16px,3vw,50px);max-width:1600px;margin:auto;padding:clamp(12px,2vw,26px) clamp(20px,4vw,65px)}
-.cover{display:flex;justify-content:center;align-items:center;min-width:0}
-.cover img{width:auto;max-width:100%;max-height:calc(100dvh - 100vw * 78 / 1673 - 56px);object-fit:contain;display:block;border-radius:6px;box-shadow:0 14px 38px #70395440}
-.details{max-width:660px;min-width:0}
-.kicker{font:700 clamp(.72rem,1vw,.9rem) Arial,sans-serif;letter-spacing:.14em;color:#43844b;text-transform:uppercase}
-h1{color:#aa1265;font-size:clamp(1.9rem,3.5vw,4.5rem);line-height:1.09;margin:12px 0 18px;font-style:italic}
-.ornament{color:#43844b;font-size:clamp(1.2rem,2vw,1.7rem);margin-bottom:15px}
-.description{font-size:clamp(1rem,1.5vw,1.45rem);line-height:1.5;margin:0 0 22px}
-.buy{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:13px 34px;border-radius:100px;background:linear-gradient(#fa5cb2,#c40a77);border:3px solid white;color:white;box-shadow:0 4px 0 #8f0d57;text-decoration:none;font:700 clamp(1rem,1.6vw,1.35rem) Arial,sans-serif}
-@media(max-width:760px){.site-banner{min-height:0}.nav-link{height:100%}main{height:auto;min-height:calc(100dvh - 100vw * 78 / 1673);grid-template-columns:1fr;gap:18px;padding:20px 18px 36px}.cover img{max-height:42dvh}.details{text-align:center}h1{font-size:clamp(2rem,7vw,3rem)}.description{font-size:1.08rem}}
-</style>
-</head>
-<body>
-<header class="site-banner" aria-label="Blossom Garden Fairies navigation">
-<img src="images/approved-homepage.webp" width="1673" height="940" alt="Blossom Garden Fairies navigation banner">
-<a class="nav-link home" href="/" aria-label="Home"></a>
-<a class="nav-link friends" href="/fairy-friends.html" aria-label="Fairy Friends"></a>
-<a class="nav-link adventures" href="/adventures.html" aria-label="Adventures"></a>
-<a class="nav-link fun" href="/fairy-fun.html" aria-label="Fairy Fun"></a>
-<a class="nav-link boutique" href="/boutique.html" aria-label="Boutique"></a>
-<a class="nav-link mail" href="/fairy-mail.html" aria-label="Fairy Mail"></a>
-<a class="nav-link club" href="/login.html" aria-label="Garden Fairy Club Login"></a>
+.feature{flex:1;min-height:0;display:grid;grid-template-columns:48% 52%;align-items:center;padding:2.5% 5%;gap:2%}
+.cover{height:100%;min-height:0;display:flex;align-items:center;justify-content:center}
+.cover img{display:block;width:auto;height:auto;max-height:100%;max-width:100%;object-fit:contain;box-shadow:0 9px 23px #5b345640}
+.details{min-width:0;padding-right:3%;align-self:center}
+.kicker{font:700 clamp(9px,1vw,14px) Arial,sans-serif;letter-spacing:.15em;color:#43844b;text-transform:uppercase}
+h1{color:#a30d60;font-size:clamp(19px,3.15vw,53px);font-style:italic;line-height:1.06;margin:.3em 0}
+.flower{color:#43844b;font-size:clamp(14px,1.8vw,25px);margin:.5em 0}
+.description{color:#382639;font-size:clamp(12px,1.4vw,23px);line-height:1.45;margin:.5em 0 1em}
+.buy{display:inline-block;background:linear-gradient(#f75ab0,#c30a74);color:white;border:2px solid white;border-radius:40px;padding:.65em 1.6em;box-shadow:0 3px 0 #88084f;text-decoration:none;font:bold clamp(12px,1.4vw,23px) Arial,sans-serif}
+@media(max-width:700px){body{display:block}.shell{width:100%;min-height:100dvh;height:auto;aspect-ratio:auto;overflow:visible}.banner{height:auto;aspect-ratio:1673/128}.feature{grid-template-columns:1fr;gap:18px;padding:20px}.cover{height:50dvh}.cover img{max-height:100%}.details{text-align:center;padding:0 0 20px}h1{font-size:clamp(26px,7vw,42px)}.description{font-size:17px}.buy{font-size:17px}}
+</style></head><body>
+<div class="shell">
+<header class="banner" aria-label="Original Blossom Garden Fairies banner">
+<img src="images/approved-homepage.webp" alt="Blossom Garden Fairies original navigation banner" width="1673" height="940">
+<a class="nav home" href="/" aria-label="Home"></a>
+<a class="nav friends" href="/fairy-friends.html" aria-label="Fairy Friends"></a>
+<a class="nav adventures" href="/adventures.html" aria-label="Adventures"></a>
+<a class="nav fun" href="/fairy-fun.html" aria-label="Fairy Fun"></a>
+<a class="nav boutique" href="/boutique.html" aria-label="Boutique"></a>
+<a class="nav mail" href="/fairy-mail.html" aria-label="Fairy Mail"></a>
+<a class="nav club" href="/login.html" aria-label="Garden Fairy Club Login"></a>
 </header>
-<main>
-<div class="cover"><img id="bookCover" src="images/rosie-book-cover.png" alt="Rosie Petalwing and Twinkle the Fairy Kitten featured book" width="500"></div>
+<main class="feature">
+<div class="cover"><img src="https://raw.githubusercontent.com/customdesigndatabases/BlossomGardenFairiesWebsite/main/images/rosie-book-cover.png" alt="Approved Rosie Petalwing and Twinkle the Fairy Kitten book cover"></div>
 <section class="details">
 <div class="kicker">Featured Story</div>
-<h1 id="bookTitle">Rosie Petalwing and Twinkle the Fairy Kitten</h1>
-<div class="ornament" aria-hidden="true">❧ ✿ ❧</div>
-<p class="description" id="bookDescription">The first adventure in Blossom Garden, filled with friendship, kindness, care, patience, and responsibility.</p>
-<a class="buy" id="buyLink" href="https://www.amazon.com/s?k=Rosie+Petalwing+and+Twinkle+the+Fairy+Kitten" target="_blank" rel="noopener noreferrer">🛒 Buy the Book</a>
+<h1>Rosie Petalwing and Twinkle the Fairy Kitten</h1>
+<div class="flower" aria-hidden="true">❧ ✿ ❧</div>
+<p class="description">The first adventure in Blossom Garden, filled with friendship, kindness, care, patience, and responsibility.</p>
+<a class="buy" href="https://www.amazon.com/s?k=Rosie+Petalwing+and+Twinkle+the+Fairy+Kitten" target="_blank" rel="noopener noreferrer">🛒 Buy the Book</a>
 </section>
-</main>
-<script>
-/* REUSABLE FEATURE TEMPLATE — change only the fields below for the next book. */
-const featuredBook={
-title:"Rosie Petalwing and Twinkle the Fairy Kitten",
-description:"The first adventure in Blossom Garden, filled with friendship, kindness, care, patience, and responsibility.",
-cover:"images/rosie-book-cover.png",
-buyUrl:"https://www.amazon.com/s?k=Rosie+Petalwing+and+Twinkle+the+Fairy+Kitten"
-};
-document.getElementById("bookTitle").textContent=featuredBook.title;
-document.getElementById("bookDescription").textContent=featuredBook.description;
-document.getElementById("bookCover").src=featuredBook.cover;
-document.getElementById("buyLink").href=featuredBook.buyUrl;
-</script>
-</body>
-</html>
+</main></div></body></html>
