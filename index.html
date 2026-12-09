@@ -1,26 +1,44 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#fff4df">
-<title>Blossom Garden Fairies</title>
-<meta name="description" content="Enter Blossom Garden, meet magical fairy friends, and discover stories filled with kindness, friendship, and wonder.">
-<style>
-*{box-sizing:border-box}html{min-height:100%;background:#fff4df}body{margin:0;min-height:100%;background:#fff4df;color:#31552d;font-family:Georgia,"Times New Roman",serif}
-.garden-home{width:100%;margin:0 auto;position:relative;isolation:isolate}.garden-artwork{display:block;width:100%;height:auto;max-width:none}
-.nav-link{position:absolute;z-index:2;top:1.5%;height:15.5%;display:block;border-radius:8px;background:transparent}
-.nav-link:focus-visible{outline:4px solid #d52b85;outline-offset:3px}
-.nav-home{left:34.5%;width:7.2%}.nav-books{left:42.2%;width:8%}.nav-friends{left:50.4%;width:9.4%}.nav-adventures{left:60.1%;width:9.4%}.nav-fun{left:70%;width:8.1%}.nav-boutique{left:78.4%;width:8%}.nav-mail{left:86.7%;width:8.8%}
-.home-footer{padding:12px 16px 18px;text-align:center;color:#47613b;font-size:13px;line-height:1.5;background:#fff4df}
-@media(max-width:600px){.home-footer{font-size:12px}}
-</style></head>
-<body><main><section class="garden-home" id="home" aria-label="Welcome to Blossom Garden Fairies">
-<img class="garden-artwork" src="images/blossom-approved-site.webp.png" alt="Blossom Garden Fairies: a flower-covered stone arch in a magical garden, with a waterfall, butterflies, a frog, and a rabbit.">
-<a class="nav-link nav-home" href="index.html" aria-label="Home"></a>
-<a class="nav-link nav-books" href="featured-story.html" aria-label="Books and featured story"></a>
-<a class="nav-link nav-friends" href="#home" aria-label="Fairy Friends"></a>
-<a class="nav-link nav-adventures" href="featured-story.html" aria-label="Adventures"></a>
-<a class="nav-link nav-fun" href="#home" aria-label="Fairy Fun"></a>
-<a class="nav-link nav-boutique" href="#home" aria-label="Boutique"></a>
-<a class="nav-link nav-mail" href="#home" aria-label="Fairy Mail"></a>
-</section></main><footer class="home-footer">Blossom Garden Fairies · Where every garden has a little magic.</footer></body></html>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff4df">
+  <title>Blossom Garden Fairies</title>
+  <meta name="description" content="Enter Blossom Garden, meet magical fairy friends, and discover stories filled with kindness, friendship, and wonder.">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; width: 100%; min-height: 100%; }
+    html { background: #fff4df; }
+    body { background: #fff4df; color: #31552d; font-family: Georgia, "Times New Roman", serif; overflow-x: hidden; }
+    main { width: 100%; margin: 0; padding: 0; }
+    .garden-home { position: relative; width: 100%; margin: 0 auto; padding: 0; overflow: visible; }
+    /* Preserve the complete approved artwork. Never crop it to viewport height. */
+    .garden-artwork { display: block; width: 100%; max-width: 100%; height: auto; object-fit: contain; object-position: center top; margin: 0 auto; }
+    /* Transparent links stay aligned with the navigation printed in the artwork. */
+    .nav-link { position: absolute; z-index: 2; top: 1.5%; height: 15.5%; display: block; border-radius: 8px; background: transparent; }
+    .nav-link:focus-visible { outline: 3px solid #d52b85; outline-offset: 2px; }
+    .nav-home { left: 34.5%; width: 7.2%; }
+    .nav-books { left: 42.2%; width: 8%; }
+    .nav-friends { left: 50.4%; width: 9.4%; }
+    .nav-adventures { left: 60.1%; width: 9.4%; }
+    .nav-fun { left: 70%; width: 8.1%; }
+    .nav-boutique { left: 78.4%; width: 8%; }
+    .nav-mail { left: 86.7%; width: 8.8%; }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="garden-home" id="home" aria-label="Welcome to Blossom Garden Fairies">
+      <img class="garden-artwork" src="images/blossom-approved-site.webp.png" alt="Blossom Garden Fairies: a flower-covered stone arch in a magical garden, with a waterfall, butterflies, a frog, and a rabbit.">
+      <a class="nav-link nav-home" href="index.html" aria-label="Home"></a>
+      <a class="nav-link nav-books" href="featured-story.html" aria-label="Books and featured story"></a>
+      <a class="nav-link nav-friends" href="#home" aria-label="Fairy Friends"></a>
+      <a class="nav-link nav-adventures" href="featured-story.html" aria-label="Adventures"></a>
+      <a class="nav-link nav-fun" href="#home" aria-label="Fairy Fun"></a>
+      <a class="nav-link nav-boutique" href="#home" aria-label="Boutique"></a>
+      <a class="nav-link nav-mail" href="#home" aria-label="Fairy Mail"></a>
+    </section>
+  </main>
+</body>
+</html>
