@@ -2,74 +2,66 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#fff5dc">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff5e3">
 <title>Featured Story | Blossom Garden Fairies</title>
-<meta name="description" content="Meet Rosie Petalwing and Twinkle the Fairy Kitten, the first Blossom Garden Fairies adventure.">
+<meta name="description" content="Rosie Petalwing and Twinkle the Fairy Kitten — the first Blossom Garden Fairies adventure.">
 <style>
-:root{--berry:#aa1466;--ink:#463048;--cream:#fff8e6;--leaf:#52894b}
 *{box-sizing:border-box}
-[hidden]{display:none!important}
 html,body{margin:0;min-height:100%;width:100%}
-body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:linear-gradient(125deg,#ffe6f3,#fff5d8 48%,#dcf4d9);overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;background:url('images/approved-homepage.webp') center/cover no-repeat;opacity:.13;pointer-events:none}
-.page{position:relative;min-height:100dvh;display:flex;flex-direction:column}
-header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:clamp(14px,2vw,26px) clamp(20px,4vw,72px);background:rgba(255,250,245,.9);border-bottom:3px solid #e8b4d1}
-.brand{font-weight:700;color:var(--berry);font-size:clamp(1.25rem,2.4vw,2rem);text-decoration:none;font-style:italic}
-.back{color:var(--berry);font-size:1rem;text-decoration:none;font-weight:700}
-.back:hover,.back:focus-visible{text-decoration:underline}
-.feature{flex:1;width:min(1440px,100%);margin:auto;padding:clamp(24px,4vw,64px);display:grid;grid-template-columns:minmax(260px,.85fr) minmax(320px,1.15fr);align-items:center;gap:clamp(28px,6vw,96px)}
-.cover-area{display:flex;justify-content:center;align-items:center}
-.book{width:min(100%,480px);aspect-ratio:3/4;position:relative;transform:rotate(-2deg);border-radius:4px 13px 13px 4px;overflow:hidden;background:linear-gradient(145deg,#fae2f1,#f5c8e5 45%,#d4f1cb);box-shadow:-10px 10px 0 #8c3f70,0 25px 55px rgba(83,32,66,.28);border:9px solid #fff3c8;outline:3px solid #aa477a}
-.book img{width:100%;height:100%;display:block;object-fit:cover}
-.book .cover-fallback{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;text-align:center;padding:12%;background:linear-gradient(180deg,rgba(255,240,251,.92),rgba(255,239,246,.15) 60%,rgba(255,247,218,.5)),url('images/approved-homepage.webp') center/cover}
-.cover-fallback strong{font-size:clamp(1.7rem,3.2vw,3rem);color:#a20e5a;font-style:italic;text-shadow:0 1px #fff}
-.cover-fallback span{margin-top:1rem;color:#552b4b;font-size:clamp(1rem,1.8vw,1.45rem);font-weight:bold}
-.details{max-width:660px}
-.eyebrow{font-family:Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;font-size:.85rem;font-weight:800;color:var(--leaf)}
-h1{font-size:clamp(2.6rem,5vw,5.2rem);line-height:1.07;letter-spacing:-.035em;color:var(--berry);margin:16px 0 24px;font-style:italic}
-.ornament{color:var(--leaf);font-size:1.7rem;margin:0 0 26px}
-.description{font-size:clamp(1.2rem,1.9vw,1.65rem);line-height:1.55;margin:0 0 30px}
-.buy{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:16px 42px;border-radius:100px;background:linear-gradient(#f95bb1,#c20b74);border:3px solid #fff;color:white;box-shadow:0 5px 0 #8f0d57,0 10px 25px #7f376766;text-decoration:none;font:700 clamp(1.15rem,2vw,1.5rem) Arial,sans-serif}
-.buy:hover{filter:brightness(1.08)}
-.note{font-size:.9rem;opacity:.75;margin-top:16px}
-@media(max-width:760px){header{flex-wrap:wrap}.feature{grid-template-columns:1fr;padding:28px 22px 55px;gap:35px}.book{width:min(72vw,350px)}.details{text-align:center}.ornament{margin-bottom:16px}}
-@media(prefers-reduced-motion:no-preference){.buy{transition:filter .2s}}
+body{font-family:Georgia,'Times New Roman',serif;color:#42293d;background:linear-gradient(135deg,#ffe4ed,#fff8df 50%,#e4f5d7);overflow-x:hidden}
+[hidden]{display:none!important}
+/* The banner is the ORIGINAL, unchanged top strip of the approved homepage. */
+.site-banner{width:100%;position:relative;aspect-ratio:1673/78;overflow:hidden;background:#fff8f6}
+.site-banner img{position:absolute;inset:0;width:100%;height:auto;display:block}
+.nav-link{position:absolute;top:0;height:85%;display:block}
+.nav-link:focus-visible{outline:3px solid #a60b69;outline-offset:-3px}
+.home{left:28.6%;width:8%}.friends{left:37.1%;width:10.6%}.adventures{left:48.2%;width:10.8%}.fun{left:59.3%;width:9.5%}.boutique{left:69.3%;width:9.3%}.mail{left:79.1%;width:8.1%}.club{left:87.6%;width:11.9%}
+main{min-height:calc(100dvh - 4.7vw);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:clamp(18px,3.5vw,60px);max-width:1600px;margin:auto;padding:clamp(14px,2.5vw,36px) clamp(20px,5vw,85px)}
+.cover{display:flex;justify-content:center;align-items:center;min-width:0}
+.cover img{width:auto;max-width:100%;max-height:min(72dvh,720px);object-fit:contain;display:block;border-radius:6px;box-shadow:0 14px 38px #70395440}
+.details{max-width:660px;min-width:0}
+.kicker{font:700 clamp(.72rem,1vw,.9rem) Arial,sans-serif;letter-spacing:.14em;color:#43844b;text-transform:uppercase}
+h1{color:#aa1265;font-size:clamp(1.9rem,3.5vw,4.5rem);line-height:1.09;margin:12px 0 18px;font-style:italic}
+.ornament{color:#43844b;font-size:clamp(1.2rem,2vw,1.7rem);margin-bottom:15px}
+.description{font-size:clamp(1rem,1.5vw,1.45rem);line-height:1.5;margin:0 0 22px}
+.buy{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:13px 34px;border-radius:100px;background:linear-gradient(#fa5cb2,#c40a77);border:3px solid white;color:white;box-shadow:0 4px 0 #8f0d57;text-decoration:none;font:700 clamp(1rem,1.6vw,1.35rem) Arial,sans-serif}
+@media(max-width:760px){.site-banner{min-height:60px;overflow-x:auto;overflow-y:hidden}.site-banner img{min-width:1050px}.nav-link{display:none}main{grid-template-columns:1fr;gap:18px;padding:20px 18px 36px}.cover img{max-height:42dvh}.details{text-align:center}h1{font-size:clamp(2rem,7vw,3rem)}.description{font-size:1.08rem}}
 </style>
 </head>
 <body>
-<div class="page">
-<header><a class="brand" href="/">Blossom Garden Fairies</a><a class="back" href="/">← Back to the Garden</a></header>
-<main class="feature">
-<div class="cover-area"><div class="book" aria-label="Featured book cover">
-<div class="cover-fallback" id="coverFallback"><strong>Rosie Petalwing<br>and Twinkle</strong><span>the Fairy Kitten</span></div>
-<img id="bookCover" alt="Rosie Petalwing and Twinkle the Fairy Kitten book cover" hidden>
-</div></div>
+<header class="site-banner" aria-label="Blossom Garden Fairies navigation">
+<img src="images/approved-homepage.webp" width="1673" height="940" alt="Blossom Garden Fairies navigation banner">
+<a class="nav-link home" href="/" aria-label="Home"></a>
+<a class="nav-link friends" href="/fairy-friends.html" aria-label="Fairy Friends"></a>
+<a class="nav-link adventures" href="/adventures.html" aria-label="Adventures"></a>
+<a class="nav-link fun" href="/fairy-fun.html" aria-label="Fairy Fun"></a>
+<a class="nav-link boutique" href="/boutique.html" aria-label="Boutique"></a>
+<a class="nav-link mail" href="/fairy-mail.html" aria-label="Fairy Mail"></a>
+<a class="nav-link club" href="/login.html" aria-label="Garden Fairy Club Login"></a>
+</header>
+<main>
+<div class="cover"><img id="bookCover" src="images/rosie-book-cover.png" alt="Rosie Petalwing and Twinkle the Fairy Kitten featured book" width="500"></div>
 <section class="details">
-<div class="eyebrow">The Featured Story</div>
+<div class="kicker">Featured Story</div>
 <h1 id="bookTitle">Rosie Petalwing and Twinkle the Fairy Kitten</h1>
 <div class="ornament" aria-hidden="true">❧ ✿ ❧</div>
 <p class="description" id="bookDescription">The first adventure in Blossom Garden, filled with friendship, kindness, care, patience, and responsibility.</p>
 <a class="buy" id="buyLink" href="https://www.amazon.com/s?k=Rosie+Petalwing+and+Twinkle+the+Fairy+Kitten" target="_blank" rel="noopener noreferrer">🛒 Buy the Book</a>
-<p class="note">Find the book on Amazon</p>
 </section>
 </main>
-</div>
 <script>
-/* LOCKED REUSABLE TEMPLATE: change only this book's data for future featured stories. */
+/* REUSABLE FEATURE TEMPLATE — change only the fields below for the next book. */
 const featuredBook={
- title:"Rosie Petalwing and Twinkle the Fairy Kitten",
- description:"The first adventure in Blossom Garden, filled with friendship, kindness, care, patience, and responsibility.",
- cover:"images/rosie-book-cover.png",
- buyUrl:"https://www.amazon.com/s?k=Rosie+Petalwing+and+Twinkle+the+Fairy+Kitten"
+title:"Rosie Petalwing and Twinkle the Fairy Kitten",
+description:"The first adventure in Blossom Garden, filled with friendship, kindness, care, patience, and responsibility.",
+cover:"images/rosie-book-cover.png",
+buyUrl:"https://www.amazon.com/s?k=Rosie+Petalwing+and+Twinkle+the+Fairy+Kitten"
 };
 document.getElementById("bookTitle").textContent=featuredBook.title;
 document.getElementById("bookDescription").textContent=featuredBook.description;
+document.getElementById("bookCover").src=featuredBook.cover;
 document.getElementById("buyLink").href=featuredBook.buyUrl;
-const cover=document.getElementById("bookCover");
-cover.onload=()=>{cover.hidden=false;document.getElementById("coverFallback").hidden=true};
-cover.onerror=()=>{cover.hidden=true};
-cover.src=featuredBook.cover;
 </script>
 </body>
 </html>
