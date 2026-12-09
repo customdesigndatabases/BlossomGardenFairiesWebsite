@@ -9,15 +9,17 @@ body{background:#f9f1fa;font-family:Georgia,serif;min-height:100vh;min-height:10
 .banner img{position:absolute;top:0;left:0;width:100%;height:auto;display:block}
 .nav{position:absolute;top:0;height:100%;display:block}.nav:focus-visible{outline:2px solid #9d1362;outline-offset:-2px}
 .home{left:28.6%;width:8%}.friends{left:37.1%;width:10.6%}.adventures{left:48.2%;width:10.8%}.fun{left:59.3%;width:9.5%}.boutique{left:69.3%;width:9.3%}.mail{left:79.1%;width:8.1%}.club{left:87.6%;width:11.9%}
-.feature{flex:1;min-height:0;display:grid;grid-template-columns:48% 52%;align-items:center;padding:2.5% 5%;gap:2%}
+.feature{flex:1;min-height:0;display:grid;grid-template-columns:48% 52%;align-items:center;padding:2.5% 5%;gap:2%;position:relative;isolation:isolate}
+.feature::before{content:"";position:absolute;inset:-24px;z-index:-2;background:url("images/approved-homepage.webp") center 55%/cover no-repeat;filter:blur(18px)}
+.feature::after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(255,249,240,.57)}
 .cover{height:100%;min-height:0;display:flex;align-items:center;justify-content:center}
 .cover img{display:block;width:auto;height:auto;max-height:100%;max-width:100%;object-fit:contain;box-shadow:0 9px 23px #5b345640}
-.details{min-width:0;padding-right:3%;align-self:center}
-.kicker{font:700 clamp(9px,1vw,14px) Arial,sans-serif;letter-spacing:.15em;color:#43844b;text-transform:uppercase}
-h1{color:#a30d60;font-size:clamp(19px,3.15vw,53px);font-style:italic;line-height:1.06;margin:.3em 0}
+.details{min-width:0;padding-right:3%;align-self:center;text-align:center}
+.kicker{font:italic 700 clamp(18px,2.5vw,40px) Georgia,serif;color:#8e0c5a}
+h1{color:#a30d60;font-size:clamp(19px,3.15vw,53px);font-style:italic;line-height:1.06;margin:.3em 0}h1 .small-word{display:block;font-size:.55em;line-height:1.15}
 .flower{color:#43844b;font-size:clamp(14px,1.8vw,25px);margin:.5em 0}
 .description{color:#382639;font-size:clamp(12px,1.4vw,23px);line-height:1.45;margin:.5em 0 1em}
-.buy{display:inline-block;background:linear-gradient(#f75ab0,#c30a74);color:white;border:2px solid white;border-radius:40px;padding:.65em 1.6em;box-shadow:0 3px 0 #88084f;text-decoration:none;font:bold clamp(12px,1.4vw,23px) Arial,sans-serif}
+.all-books{display:block;margin-top:15px;color:#750d61;text-decoration:underline;text-underline-offset:3px;font-size:clamp(11px,1.1vw,18px);font-weight:bold}.all-books:hover{color:#aa1265}.buy{display:inline-block;background:linear-gradient(#f75ab0,#c30a74);color:white;border:2px solid white;border-radius:40px;padding:.65em 1.6em;box-shadow:0 3px 0 #88084f;text-decoration:none;font:bold clamp(12px,1.4vw,23px) Arial,sans-serif}
 @media(max-width:700px){body{display:block}.shell{width:100%;min-height:100dvh;height:auto;aspect-ratio:auto;overflow:visible}.banner{height:auto;aspect-ratio:1673/128}.feature{grid-template-columns:1fr;gap:18px;padding:20px}.cover{height:50dvh}.cover img{max-height:100%}.details{text-align:center;padding:0 0 20px}h1{font-size:clamp(26px,7vw,42px)}.description{font-size:17px}.buy{font-size:17px}}
 </style></head><body>
 <div class="shell">
@@ -35,9 +37,9 @@ h1{color:#a30d60;font-size:clamp(19px,3.15vw,53px);font-style:italic;line-height
 <div class="cover"><img src="images/rosie-book-cover%20(1).png" alt="Approved Rosie Petalwing and Twinkle the Fairy Kitten book cover"></div>
 <section class="details">
 <div class="kicker">Featured Story</div>
-<h1>Rosie Petalwing and Twinkle the Fairy Kitten</h1>
+<h1>Rosie Petalwing <span class="small-word">and</span> Twinkle <span class="small-word">the Fairy Kitten</span></h1>
 <div class="flower" aria-hidden="true">❧ ✿ ❧</div>
 <p class="description">The first adventure in Blossom Garden, filled with friendship, kindness, care, patience, and responsibility.</p>
-<a class="buy" href="https://www.amazon.com/s?k=Rosie+Petalwing+and+Twinkle+the+Fairy+Kitten" target="_blank" rel="noopener noreferrer">🛒 Buy the Book</a>
+<a class="buy" href="https://www.amazon.com/s?k=Rosie+Petalwing+and+Twinkle+the+Fairy+Kitten" target="_blank" rel="noopener noreferrer">🛒 Buy the Book</a><a class="all-books" href="/books.html">See All of Our Books Available</a>
 </section>
 </main></div></body></html>
