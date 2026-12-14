@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>Shopping Cart & Checkout | Blossom Garden Fairies</title>
+<style>
+*{box-sizing:border-box} html,body{margin:0;min-height:100%;width:100%}
+body{background:#f9f1fa;color:#43005f;font-family:Georgia,serif;min-height:100dvh;display:grid;place-items:center}
+.shell{width:min(100vw,calc(100dvh * 1673 / 940));max-width:1673px;aspect-ratio:1673/940;display:flex;flex-direction:column;overflow:hidden;background:#fff8f2}
+.banner{width:100%;aspect-ratio:1673/72.38;flex:none;position:relative;z-index:2;isolation:isolate;overflow:hidden;background:#fff}
+.banner img{position:absolute;top:0;left:0;width:100%;height:auto;display:block}.nav{position:absolute;top:0;height:100%;display:block}
+.nav:focus-visible{outline:2px solid #9d1362;outline-offset:-2px}
+.home{left:28.6%;width:8%}.friends{left:37.1%;width:10.6%}.adventures{left:48.2%;width:10.8%}.fun{left:59.3%;width:9.5%}.boutique{left:69.3%;width:9.3%}.mail{left:79.1%;width:8.1%}.club{left:87.6%;width:11.9%}
+main{position:relative;isolation:isolate;flex:1;min-height:0;overflow:auto;padding:clamp(12px,1.7vw,27px) 4.6%;display:flex;flex-direction:column;justify-content:safe center}
+main:before{content:"";position:absolute;inset:0;z-index:-2;background:url("images/approved-homepage.webp") center/cover no-repeat;filter:blur(4px);transform:scale(1.015);pointer-events:none}
+main:after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(255,249,240,.35);pointer-events:none}
+h1,h2,h3,p{margin:0}h1{color:#a30d60;font:italic bold clamp(25px,2.9vw,46px)/1.05 Georgia,serif;text-align:center;margin:0 0 .28em}h2{color:#8e0c5a;font:italic bold clamp(19px,1.65vw,28px)/1.1 Georgia,serif}h3{font-size:15px;color:#8e0c5a}
+.top{margin-bottom:clamp(8px,1vw,15px);text-align:center}.top p{display:inline-block;background:#fffdf7e8;border-radius:8px;padding:4px 12px;font:bold 12px/1.35 Arial,sans-serif;color:#6c345d}
+.layout{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:clamp(12px,2.1vw,34px);align-items:start}
+.panel{border:1px solid #ebd2e7;border-radius:16px;background:rgba(255,253,250,.94);padding:clamp(12px,1.45vw,23px);box-shadow:0 7px 20px #45234a29;min-width:0}
+.fieldgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin-top:10px}.full{grid-column:1/-1}.row3{display:grid;grid-template-columns:1.3fr 1fr .9fr;gap:8px}
+label,.label{font:bold 12px/1.25 Arial,sans-serif;color:#54354e;display:block;margin-bottom:4px}
+input:not([type=checkbox]):not([type=radio]),select{display:block;width:100%;min-width:0;font:14px/1.2 Arial,sans-serif;color:#301c35;border:1px solid #cdb8cd;border-radius:7px;background:white;padding:8px 9px;min-height:34px}
+input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid #a30d60;outline-offset:2px}
+.small{font:12px/1.4 Arial,sans-serif;color:#60485f}.helper{font:11px/1.4 Arial,sans-serif;color:#6f5a70;margin-top:6px}
+.headrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.textbtn{font:12px/1.2 Arial,sans-serif;background:none;border:0;color:#8e0c5a;text-decoration:underline;cursor:pointer;padding:4px 0}
+.product{display:grid;grid-template-columns: minmax(90px,30%) 1fr;gap:14px;align-items:center;margin:10px 0 12px}
+.product img{width:100%;display:block;border-radius:3px;box-shadow:0 4px 10px #532c4c2c}
+.product h3{font:italic bold clamp(17px,1.5vw,24px)/1.13 Georgia,serif;color:#a30d60}
+.price{margin-top:8px;display:flex;gap:7px;align-items:baseline;flex-wrap:wrap}.price del{font:13px Arial,sans-serif;color:#756774}.price strong{font-size:25px;color:#8e0c5a}.special{color:#47844b;font:bold 11px Arial,sans-serif;margin-top:3px}
+.quantity{display:flex;align-items:center;gap:8px;margin-top:8px}.quantity label{margin:0}.quantity select{width:65px;min-height:30px;padding:5px}
+.shipping{padding:10px 0;border-block:1px solid #eadce8;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.shipping strong{color:#337447}.shipping .small{margin-top:3px}.shipping .arrive{text-align:right;font:12px/1.35 Arial,sans-serif;color:#503153;max-width:50%}.arrive b{display:block;margin-bottom:2px}
+.invites{display:grid;gap:8px;margin:11px 0}
+.opt{display:grid;grid-template-columns:18px 1fr;gap:8px;align-items:start;cursor:pointer;margin:0;font:13px/1.35 Arial,sans-serif;color:#43005f}.opt input{margin:2px 0 0;width:16px;height:16px;accent-color:#b21870}.opt strong{font:700 13px/1.3 Arial,sans-serif}.opt span span{display:block;color:#654f63;font-weight:normal;font-size:11.5px;margin-top:2px}
+.totals{border-top:1px solid #eadce8;padding-top:9px;display:grid;gap:5px;font:13px/1.2 Arial,sans-serif}.line{display:flex;justify-content:space-between;gap:10px}.total{font:bold 18px/1.2 Georgia,serif;color:#43005f;margin-top:3px}
+.button{display:inline-block;width:100%;text-align:center;background:linear-gradient(#f75ab0,#c30a74);color:white;border:2px solid white;border-radius:40px;padding:10px 18px;box-shadow:0 3px 0 #88084f;text-decoration:none;font:bold 15px/1.2 Arial,sans-serif;cursor:pointer;margin-top:10px}.button:hover{filter:brightness(1.05)}.secondary{background:white;color:#8e0c5a;border:1px solid #cc9cbd;box-shadow:none}
+.foot{text-align:center;margin:9px 0 0;color:#63335e;font:11px/1.35 Arial,sans-serif}.foot a{color:#701354;background:#fffdf7b5;padding:2px 5px;border-radius:4px}
+.featured-preview{display:grid;grid-template-columns:48% 50%;gap:2%;width:100%;align-items:center;padding:0 1%;flex:1;min-height:0}.featured-preview .cover-img{width:auto;height:auto;max-width:100%;max-height:min(53dvh,500px);display:block;margin:auto;box-shadow:0 9px 23px #5b345640}.featured-preview .story{text-align:center;min-width:0}.featured-preview .kicker{font:italic 700 clamp(18px,2.5vw,40px) Georgia,serif;color:#8e0c5a}.featured-preview h1{font-size:clamp(19px,3.15vw,53px);line-height:1.06;margin:.3em 0}.featured-preview h1 span{display:block;font-size:.55em;line-height:1.15}.featured-preview .description{font-weight:700;font-size:clamp(12px,1.4vw,23px);line-height:1.45;margin:.5em 0 1em}.featured-preview .button{width:auto;font-size:clamp(12px,1.4vw,23px);padding:.65em 1.6em}.feature-links{display:block;margin-top:12px;color:#750d61;font-size:clamp(12px,1.1vw,18px);font-weight:bold;text-decoration:underline}.cart-table{display:grid;gap:10px;margin-top:12px}.cart-item{display:grid;grid-template-columns:85px minmax(0,1fr) 90px 85px;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid #eadce8}.cart-item img{width:85px;border-radius:3px;box-shadow:0 3px 9px #532c4c35}.cart-item h3{font:italic bold 19px/1.15 Georgia,serif;color:#a30d60}.cart-item select{margin-top:5px;max-width:70px}.cart-item .lineprice{text-align:right;font-weight:bold}.cart-buttons{display:flex;gap:12px}.cart-buttons .button{flex:1}.carttotal{margin-top:14px}.cart-empty{margin:22px 0;text-align:center;font:16px Georgia}.preview-label{font:bold 11px/1.25 Arial,sans-serif;color:#6c345d;background:#fffdf7e8;display:inline-block;padding:4px 12px;border-radius:8px}
+@media(max-width:700px){.featured-preview{grid-template-columns:1fr;gap:15px}.featured-preview .cover-img{max-height:42dvh}.featured-preview h1{font-size:30px}.cart-item{grid-template-columns:65px 1fr 70px;gap:8px}.cart-item img{width:65px}.cart-item .lineprice{grid-column:3;text-align:left}.cart-buttons{flex-direction:column;gap:2px}}
+.checkout-layout{grid-template-columns:minmax(0,1.24fr) minmax(0,.86fr);width:100%;align-items:start}
+.checkout-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;border-bottom:1px solid #eadce8;padding-bottom:10px;margin-bottom:12px;font:bold 11px/1.3 Arial,sans-serif;text-align:center;color:#76566d}
+.checkout-steps span{padding:5px 3px;border-radius:5px}.checkout-steps span[aria-current="step"]{background:#fce2ee;color:#8e0c5a}.checkout-steps span.complete{color:#317140}
+.same-address{background:#faf1f7;border:1px solid #ebd2e7;border-radius:8px;padding:10px;margin-top:12px}
+input[readonly],input:disabled,select:disabled{background:#f8f4f7;color:#594959}
+.zip-check{min-height:20px;font:12px/1.4 Arial,sans-serif;color:#6f5a70;display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.zip-check[data-status="ok"]{color:#285b3b;font-weight:700}.zip-check[data-status="error"]{color:#a11a46;font-weight:700}
+.zip-check .textbtn{color:inherit}.zip-source{font:10px/1.3 Arial,sans-serif;color:#6f5a70;margin-top:8px}
+.zip-source a{color:#8e0c5a}
+.test-quick{text-align:center;margin-top:7px}.test-quick .textbtn{font-size:12px}
+.test-card{display:flex;align-items:center;gap:11px;border:1px solid #cacdd0;background:#f7f8f9;border-radius:9px;padding:10px 12px;color:#39414e;font:13px/1.35 Arial,sans-serif}
+.test-card strong{display:block;font-size:14px}.test-card small{display:block;font-size:11px;margin-top:3px;color:#515a63}.test-card svg{width:28px;flex:none;color:#317140}
+#confirm-help[data-ready="yes"]{color:#285b3b;font-weight:bold}
+#confirm:enabled{background:linear-gradient(#f75ab0,#c30a74);opacity:1;box-shadow:0 3px 0 #88084f}
+.payment-box{margin-top:8px}.payment-box .fieldgrid{margin-top:4px}.save-option{margin-top:10px}
+.preferences{display:grid;gap:8px;margin-top:13px}
+.preference{min-width:0;border:1px solid #ebd2e7;border-radius:9px;padding:8px 10px;margin:0;background:#fff7fa}
+.preference legend{font:bold 13px/1.3 Arial,sans-serif;color:#43005f;padding:0 4px}
+.preference details{margin:0;font:12px/1.35 Arial,sans-serif}
+.preference details p{margin:6px 0 5px;color:#60485f}
+.preference summary{font-weight:400;text-decoration:underline;cursor:pointer}
+.choices{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;margin:8px 0 0}
+.choices label{display:flex;align-items:center;gap:6px;font-weight:normal;font-size:13px;margin:0;cursor:pointer}
+.choices input{width:16px;height:16px;accent-color:#b21870;margin:0}
+.button:disabled{opacity:.45;cursor:not-allowed;filter:none;box-shadow:none}
+.checkout-totals{margin-top:10px;border-top:0;padding-top:0}
+.summary-checkout{margin-top:14px;padding-top:10px;border-top:1px solid #eadce8;font:12px/1.4 Arial,sans-serif;color:#60485f;overflow-wrap:anywhere}
+.summary-checkout h3{font-size:12px;margin:6px 0 2px;color:#8e0c5a}
+@media(min-width:701px){.shell:has(#order:not([hidden])) main{justify-content:flex-start}.checkout-panel .buttons{margin-top:4px}}
+@media(max-width:700px){.checkout-layout{grid-template-columns:1fr}.checkout-steps{font-size:10px}.checkout-panel .buttons{flex-direction:row}.checkout-panel .buttons .button{padding:10px 7px;font-size:13px}}
+[hidden]{display:none!important}
+.review{max-width:880px;width:100%;margin:0 auto}.reviewgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:13px}.summarybox{padding:12px;background:#fff6f8;border:1px solid #efd9e7;border-radius:10px;font:14px/1.5 Arial,sans-serif;overflow-wrap:anywhere}
+.summarybox h3{font:bold 14px Arial,sans-serif;margin-bottom:6px}.summarybox p+p{margin-top:4px}.notice{padding:9px 12px;border-radius:8px;background:#f0f7ec;color:#285b3b;font:13px/1.4 Arial,sans-serif;margin:12px 0}.buttons{display:flex;gap:12px}.buttons .button{flex:1}
+.success{text-align:center}.success-mark{width:42px;height:42px;border-radius:50%;background:#e8f5e0;color:#377a49;display:grid;place-items:center;font:bold 27px Arial;margin:0 auto 8px}
+details{margin-top:10px;font:12px/1.5 Arial,sans-serif}summary{cursor:pointer;font-weight:bold;color:#8e0c5a}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#fff7fa;padding:8px;border-radius:6px;font:12px/1.4 Arial,sans-serif}
+@media(min-width:701px) and (max-height:700px){main{justify-content:flex-start}}
+@media(max-width:900px) and (min-width:701px){.layout{gap:12px}.panel{padding:12px}.fieldgrid{gap:6px 8px}}
+@media(max-width:700px){body{display:block}.shell{width:100%;aspect-ratio:auto;min-height:100dvh;overflow:visible}.banner{aspect-ratio:1673/128}main{overflow:hidden;display:block;padding:20px 14px}.layout,.reviewgrid{grid-template-columns:1fr}.top h1{font-size:30px}.panel{padding:16px}.fieldgrid{gap:10px}.product{grid-template-columns:105px 1fr}.product h3{font-size:22px}.button{min-height:44px}.review{margin:0}.buttons{flex-direction:column;gap:2px}.foot{margin:14px 0}}
+</style></head><body>
+<div class="shell">
+<header class="banner" aria-label="Original Blossom Garden Fairies banner">
+<img src="images/approved-homepage.webp" alt="Blossom Garden Fairies navigation" width="1673" height="940">
+<a class="nav home" href="/" aria-label="Home"></a>
+<a class="nav friends" href="/fairy-friends.html" aria-label="Fairy Friends"></a>
+<a class="nav adventures" href="/adventures.html" aria-label="Adventures"></a>
+<a class="nav fun" href="/fairy-fun.html" aria-label="Fairy Fun"></a>
+<a class="nav boutique" href="/boutique.html" aria-label="Boutique"></a>
+<a class="nav mail" href="/fairy-mail.html" aria-label="Fairy Mail"></a>
+<a class="nav club" href="/login.html" aria-label="Garden Fairy Club Login"></a>
+</header>
+<main>
+<header class="top"><h1 id="page-title">Shopping Cart</h1><p id="store-status" role="status">Checking secure checkout availability…</p></header>
+<section class="featured-preview" id="featured" hidden>
+<div><img class="cover-img" src="images/rosie-book-cover%20(1).png" alt="Approved Rosie Petalwing and Twinkle the Fairy Kitten book cover"></div>
+<section class="story"><div class="kicker">Featured Story</div><h1>Rosie Petalwing <span>and</span> Twinkle <span>the Fairy Kitten</span></h1><div style="color:#43844b;font-size:24px">❧ ✿ ❧</div><p class="description">The first adventure in Blossom Garden, filled with friendship, kindness, care, patience, and responsibility.</p><button class="button" id="buy-book" type="button">🛒 Buy the Book</button><button type="button" class="textbtn feature-links" id="open-cart" style="margin-inline:auto">View Shopping Cart (<span id="cart-count">0</span>)</button><p class="helper">Return to the Featured Story to discover Rosie’s adventure.</p></section>
+</section>
+<section class="panel review" id="cart" aria-labelledby="cart-title">
+<div class="headrow"><h2 id="cart-title">Your Shopping Cart</h2></div>
+<div class="cart-table" id="cart-items"></div><div id="empty-cart" class="cart-empty" hidden>Your cart is empty. Return to the Featured Story to add a book.</div>
+<div class="totals carttotal" id="cart-totals"><div class="line"><span>Merchandise subtotal</span><span id="cart-subtotal">$15.99</span></div><div class="line"><span>Grand Opening discount</span><span id="cart-discount">−$1.00</span></div><div class="line"><span>Economy shipping</span><strong style="color:#337447">FREE</strong></div><div class="line total"><span>Estimated total</span><span id="cart-total">$14.99</span></div></div>
+<p class="helper">Applicable taxes are calculated at secure checkout. Free economy shipping.</p>
+<div class="cart-buttons"><button type="button" class="button secondary" id="cart-back">Continue Shopping</button><button type="button" class="button" id="checkout" disabled>Proceed to Checkout</button></div>
+
+</section>
+<form class="layout checkout-layout" id="order" autocomplete="off" novalidate hidden>
+<section class="panel checkout-panel" aria-label="Checkout">
+<nav class="checkout-steps" aria-label="Checkout steps">
+  <span id="step-label-1" aria-current="step">1. Ordering information</span>
+  <span id="step-label-2">2. Shipping address</span>
+  <span id="step-label-3">3. Review &amp; preferences</span>
+</nav>
+<section id="step-1" aria-labelledby="order-info-title">
+  <div class="headrow"><h2 id="order-info-title">Ordering Information</h2></div>
+  <div class="fieldgrid">
+    <div><label for="first">First name</label><input id="first" name="first" required maxlength="80"></div>
+    <div><label for="last">Last name</label><input id="last" name="last" required maxlength="80"></div>
+    <div class="full"><label for="address">Street address</label><input id="address" name="address" required maxlength="160"></div>
+    <div class="full"><label for="address2">Apartment / suite (optional)</label><input id="address2" name="address2" maxlength="100"></div>
+    <div class="row3 full">
+      <div><label for="city">City</label><input id="city" name="city" required maxlength="100"></div>
+      <div><label for="state">State</label><select id="state" name="state" required><option value="">Select</option></select></div>
+      <div><label for="zip">ZIP code</label><input id="zip" name="zip" required pattern="[0-9]{5}(-[0-9]{4})?" inputmode="numeric" maxlength="10" title="Enter a 5-digit ZIP or ZIP+4"></div>
+    </div>
+    <div class="full zip-check" id="zip-check" aria-live="polite"><span id="zip-message">Enter a ZIP code to check the city and state.</span><button type="button" class="textbtn" id="zip-suggest" hidden>Use listed city and state</button></div>
+    <div class="full"><label>Country</label><p class="small">United States</p></div>
+    <div><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" required maxlength="24" inputmode="tel" title="Enter a 10-digit US phone number"></div>
+    <div><label for="email">Email address</label><input id="email" name="email" type="email" required maxlength="200"></div>
+  </div>
+  <p class="zip-source">ZIP reference: <a href="https://github.com/midwire/free_zipcode_data" target="_blank" rel="noopener noreferrer">Free Zipcode Data</a> / <a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>). Street deliverability is not checked in this demo.</p>
+  <div class="buttons"><button type="button" class="button secondary" id="order-back">Return to Cart</button><button class="button" type="button" id="next-shipping">Continue to Shipping</button></div>
+</section>
+<section id="step-2" aria-labelledby="ship-title" hidden>
+  <h2 id="ship-title">Shipping Address</h2>
+  <label class="opt same-address"><input type="checkbox" id="same-address"><span><strong>Same as ordering information</strong><span>Automatically fill the shipping address with the information you entered above.</span></span></label>
+  <div class="fieldgrid">
+    <div><label for="ship-first">First name</label><input id="ship-first" required maxlength="80"></div>
+    <div><label for="ship-last">Last name</label><input id="ship-last" required maxlength="80"></div>
+    <div class="full"><label for="ship-address">Street address</label><input id="ship-address" required maxlength="160"></div>
+    <div class="full"><label for="ship-address2">Apartment / suite (optional)</label><input id="ship-address2" maxlength="100"></div>
+    <div class="row3 full">
+      <div><label for="ship-city">City</label><input id="ship-city" required maxlength="100"></div>
+      <div><label for="ship-state">State</label><select id="ship-state" required><option value="">Select</option></select></div>
+      <div><label for="ship-zip">ZIP code</label><input id="ship-zip" required pattern="[0-9]{5}(-[0-9]{4})?" inputmode="numeric" maxlength="10" title="Enter a 5-digit ZIP or ZIP+4"></div>
+    </div>
+    <div class="full zip-check" id="ship-zip-check" aria-live="polite"><span id="ship-zip-message">Enter a ZIP code to check the city and state.</span><button type="button" class="textbtn" id="ship-zip-suggest" hidden>Use listed city and state</button></div>
+    <div class="full"><label>Country</label><p class="small">United States</p></div>
+  </div>
+  <div class="buttons"><button class="button secondary" type="button" id="back-ordering">Back</button><button class="button" type="button" id="next-payment">Review &amp; Payment</button></div>
+</section>
+<section id="step-3" aria-labelledby="payment-title" hidden>
+  <h2 id="payment-title">Payment Information</h2>
+  <div class="payment-box">
+    <div class="test-card" role="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/></svg><div><strong>Secure payment by Stripe</strong><small>You will confirm your shipping address and enter your card on Stripe’s secure payment page.</small></div></div>
+    <p class="helper">Card numbers and security codes are handled by Stripe, not by Blossom Garden Fairies.</p>
+    <label class="opt save-option"><input type="checkbox" id="save-payment"><span><strong>Save my payment method for future orders.</strong><span>Optional. Stripe may offer to save your payment method securely on its payment page. No card details are stored on this site.</span></span></label>
+  </div>
+  <div class="preferences">
+    <fieldset class="preference">
+      <legend>Would you like to receive Garden Fairy Mail?</legend>
+      <details><summary>What is Garden Fairy Mail?</summary><p>A little fairy magic in your inbox! Get new book announcements, fairy-garden news, printable activities, special offers and surprises. Free to join; unsubscribe anytime.</p></details>
+      <div class="choices"><label><input type="radio" name="fairy-mail" id="mail-yes" value="yes"> Yes</label><label><input type="radio" name="fairy-mail" id="mail-no" value="no"> No, thank you</label></div>
+    </fieldset>
+    <fieldset class="preference">
+      <legend>Would you like to join the Garden Fairy Club?</legend>
+      <details><summary>What is the Garden Fairy Club?</summary><p>A free family membership for exclusive stories, coloring pages, fairy activities and previews of new adventures. A parent or guardian creates and manages the account. Choosing Yes requests a membership invitation.</p></details>
+      <div class="choices"><label><input type="radio" name="fairy-club" id="club-yes" value="yes"> Yes</label><label><input type="radio" name="fairy-club" id="club-no" value="no"> No, thank you</label></div>
+    </fieldset>
+  </div>
+  <p class="helper" id="confirm-help" aria-live="polite">Answer both invitations to enable payment. Either Yes or No is fine.</p><p id="pay-error" class="zip-check" data-status="error" role="alert" hidden></p>
+  <div class="buttons"><button type="button" class="button secondary" id="back-shipping">Back</button><button class="button" type="submit" id="confirm" disabled>Continue to Secure Payment</button></div>
+</section>
+</section>
+<section class="panel summary-panel" aria-labelledby="order-title">
+<h2 id="order-title">Your Order</h2>
+<div class="product">
+<img src="images/rosie-book-cover%20(1).png" alt="Approved cover of Rosie Petalwing and Twinkle the Fairy Kitten">
+<div><h3>Rosie Petalwing<br><span style="font-size:.7em">and</span> Twinkle the Fairy Kitten</h3><div class="price"><del>$15.99</del><strong>$14.99</strong></div><div class="special">Grand Opening Special — Save $1.00</div><div class="quantity"><strong class="small">Quantity: <span id="quantity-display">1</span></strong><button type="button" class="textbtn" id="edit-qty">Edit in Cart</button></div></div>
+</div>
+<div class="shipping"><div><strong>Free Economy Shipping</strong><p class="small">USPS economy service</p></div><div class="arrive"><b>Estimated arrival</b><span id="eta"></span></div></div>
+<div class="totals checkout-totals" aria-live="polite"><div class="line"><span>Book subtotal</span><span id="subtotal">$15.99</span></div><div class="line"><span>Grand Opening discount</span><span id="discount">−$1.00</span></div><div class="line"><span>Economy shipping</span><strong style="color:#337447">FREE</strong></div><div class="line total"><span>Estimated total</span><span id="total">$14.99</span></div></div>
+<p class="helper">Estimated total before applicable taxes. Delivery dates are estimates; holidays and postal delays may affect them.</p>
+<div class="summary-checkout" id="order-summary-address" hidden><h3>Ordered by</h3><p id="summary-buyer"></p><h3>Ship to</h3><p id="summary-ship"></p></div>
+</section>
+</form>
+<section class="panel review" id="done" hidden aria-labelledby="done-title">
+<div class="success"><div class="success-mark">✓</div><h2 id="done-title">Thank you for visiting Blossom Garden!</h2><p class="small" style="margin-top:6px"><span id="confirmation-message">Checking your payment…</span></p></div>
+<div class="reviewgrid"><div class="summarybox"><h3>Order number</h3><p id="number"></p><p id="ditem"></p><p id="dtotal"></p></div><div class="summarybox"><h3>Estimated arrival</h3><p id="deta"></p><p>Free Economy Shipping</p><p id="demail"></p></div></div>
+
+
+<button type="button" class="button secondary" id="again">Return to the Garden</button>
+</section>
+<p class="foot" id="return-line" hidden><button type="button" class="textbtn" id="return-cart" style="background:#fff9f4e8;padding:5px 10px;border-radius:6px">Return to Shopping Cart</button></p>
+</main></div>
+<script src="js/zip-directory.js"></script><script>
+"use strict";
+(async()=>{
+const $=id=>document.getElementById(id);
+const states="AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY".split(" ");
+states.forEach(s=>{for(const id of ["state","ship-state"])$(id).add(new Option(s,s))});
+
+const API="/.netlify/functions/store?action=";
+let config={ready:false,mode:"test",unit:1499,promo:true};
+try {const r=await fetch(API+"config",{cache:"no-store"});if(r.ok)config=await r.json();}catch{}
+const cents={regular:1599,promo:1599-config.unit};
+const storeStatus=$("store-status");
+storeStatus.textContent=config.ready?(config.mode==="test"?"Sandbox test — use only Stripe test card details. No real payment.":"Secure checkout · Free economy shipping"):"Online checkout is not active yet. Please check back soon.";
+const products={rosie:{title:"Rosie Petalwing and Twinkle the Fairy Kitten",regular:1599,discount:cents.promo,cover:document.querySelector(".cover-img").src}};
+const basket=new Map();
+const cartKey="bgf-cart-v1";
+const getCart=()=>{try{return Math.max(0,Math.min(10,Number(sessionStorage.getItem(cartKey))||0))}catch{return 0}};
+function basketCount(){return Array.from(basket.values()).reduce((n,q)=>n+q,0)}
+function setQuantity(sku,q){if(!products[sku])return;const n=Math.max(0,Math.min(10,Math.floor(Number(q)||0)));if(n)basket.set(sku,n);else basket.delete(sku);try{sessionStorage.setItem(cartKey,String(basket.get("rosie")||0))}catch{}renderCart()}
+function renderCart(){const root=$("cart-items");root.replaceChildren();let sub=0,disc=0;for(const [sku,q] of basket){const p=products[sku];sub+=p.regular*q;disc+=p.discount*q;const row=document.createElement("div");row.className="cart-item";const img=document.createElement("img");img.src=p.cover;img.alt="Book cover";const title=document.createElement("div");const h=document.createElement("h3");h.textContent=p.title;const cost=document.createElement("p");cost.className="small";cost.textContent=money(p.regular-p.discount)+" each";title.append(h,cost);const qty=document.createElement("div"),label=document.createElement("label"),select=document.createElement("select");label.textContent="Quantity";label.htmlFor="cart-qty-"+sku;select.id=label.htmlFor;for(let i=1;i<=10;i++)select.add(new Option(String(i),String(i)));select.value=String(q);select.addEventListener("change",()=>setQuantity(sku,select.value));const remove=document.createElement("button");remove.type="button";remove.className="textbtn";remove.textContent="Remove";remove.addEventListener("click",()=>setQuantity(sku,0));qty.append(label,select,remove);const amount=document.createElement("div");amount.className="lineprice";amount.textContent=money((p.regular-p.discount)*q);row.append(img,title,qty,amount);root.append(row)}$("cart-count").textContent=String(basketCount());$("cart-subtotal").textContent=money(sub);$("cart-discount").textContent="−"+money(disc);$("cart-total").textContent=money(sub-disc);$("empty-cart").hidden=basket.size>0;$("cart-totals").hidden=basket.size===0;$("checkout").disabled=basket.size===0;$("checkout").style.opacity=basket.size===0?".45":"1";}
+const money=c=>new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(c/100);
+const businessDays=(days)=>{let d=new Date();d.setHours(12,0,0,0);while(days>0){d.setDate(d.getDate()+1);if(d.getDay()!==0&&d.getDay()!==6)days--}return d};
+const dateText=d=>d.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
+function estimate(){return dateText(businessDays(3))+" – "+dateText(businessDays(10))}
+let current=null;
+function price(){let q=basket.get("rosie")||0;return {q,sub:q*cents.regular,disc:q*cents.promo,total:q*(cents.regular-cents.promo)}}
+function update(){let p=price();$("quantity-display").textContent=String(p.q);$("subtotal").textContent=money(p.sub);$("discount").textContent="−"+money(p.disc);$("total").textContent=money(p.total);$("eta").textContent=estimate()}
+function show(id,title){["featured","cart","order","done"].forEach(x=>$(x).hidden=x!==id);$("page-title").textContent=title;$("return-line").hidden=id!=="order";document.querySelector("main").scrollTop=0;window.scrollTo(0,0)}
+function openCart(){renderCart();show("cart","Shopping Cart")}
+$("buy-book").addEventListener("click",()=>{setQuantity("rosie",(basket.get("rosie")||0)+1);openCart()});
+$("open-cart").addEventListener("click",openCart);
+for(const id of ["cart-back"])$(id).addEventListener("click",()=>location.assign("/featured-story.html"));
+const bytes=Uint8Array.from(atob(globalThis.BGF_ZIP_DATA),c=>c.charCodeAt(0));
+const zipDirectory=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).json();
+const buyerFields=["first","last","address","address2","city","state","zip","phone","email"];
+const addressFields=["first","last","address","address2","city","state","zip"];
+const shippingFields=addressFields.map(x=>"ship-"+x);
+let checkoutStep=1,paymentReady=false,completed=false;
+const selected=(yes,no)=>$(yes).checked?"yes":$(no).checked?"no":null;
+function copyShipping(){if(!$("same-address").checked)return;addressFields.forEach(k=>{$("ship-"+k).value=$(k).value;$("ship-"+k).disabled=true;});}
+const normalizeCity=v=>v.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/\b(st|mt|ft)\.?\s+/g,(_,w)=>({st:"saint ",mt:"mount ",ft:"fort "})[w]).replace(/[^a-z0-9]/g,"");
+function zipLookup(prefix=""){
+ const zip=$(prefix+"zip"),city=$(prefix+"city"),state=$(prefix+"state"),box=$(prefix+"zip-check"),msg=$(prefix+"zip-message"),suggest=$(prefix+"zip-suggest");
+ for(const el of [zip,city,state])el.setCustomValidity("");
+ suggest.hidden=true;box.setAttribute("data-status","");
+ const val=zip.value.trim();
+ if(!/^\d{5}(-\d{4})?$/.test(val)){msg.textContent=val?"Enter a five-digit ZIP code or ZIP+4.":"Enter a ZIP code to check the city and state.";return false}
+ const row=zipDirectory[val.slice(0,5)];
+ if(!row){const reason="This ZIP code was not found in the offline reference. Check the ZIP code.";zip.setCustomValidity(reason);msg.textContent=reason;box.setAttribute("data-status","error");return false}
+ const [listedState,listedCity]=row;
+ const matches=state.value===listedState&&normalizeCity(city.value)===normalizeCity(listedCity);
+ if(matches){msg.textContent="City, state and five-digit ZIP match the reference. Street not checked.";box.setAttribute("data-status","ok");return true}
+ const reason="ZIP "+val.slice(0,5)+" is listed as "+listedCity+", "+listedState+". Check the city and state.";
+ if(state.value!==listedState)state.setCustomValidity(reason);
+ if(normalizeCity(city.value)!==normalizeCity(listedCity))city.setCustomValidity(reason);
+ box.setAttribute("data-status","error");msg.textContent=reason;suggest.hidden=zip.disabled;
+ return false
+}
+function useListedCity(prefix=""){
+ const row=zipDirectory[$(prefix+"zip").value.trim().slice(0,5)];if(!row)return;
+ $(prefix+"state").value=row[0];$(prefix+"city").value=row[1];copyShipping();updateConfirm();
+}
+function addressData(prefix=""){return {name:($(prefix+"first").value+" "+$(prefix+"last").value).trim(),address:[$(prefix+"address").value,$(prefix+"address2").value,$(prefix+"city").value+", "+$(prefix+"state").value+" "+$(prefix+"zip").value,"United States"].filter(Boolean).join("\n")}}
+function refreshSummary(){const buyer=addressData(),ship=addressData("ship-");$("order-summary-address").hidden=checkoutStep!==3;$("summary-buyer").textContent=buyer.name+" · "+$("email").value+" · "+$("phone").value;$("summary-ship").textContent=ship.name+" · "+ship.address.replaceAll("\n",", ")}
+function validFields(ids,report=false){for(const id of ids){const el=$(id);if(el.disabled)continue;if(!el.checkValidity()||((el.required||id==="phone")&&!el.value.trim())){if(report){el.reportValidity();el.focus()}return false}}return true}
+function phoneValid(){const n=$("phone").value.replace(/\D/g,"");const valid=n.length===10||(n.length===11&&n.startsWith("1"));$("phone").setCustomValidity(valid?"":"Enter a valid 10-digit US phone number.");return valid}
+function buyerValid(report=false){phoneValid();const match=zipLookup();return validFields(buyerFields,report)&&match}
+function shippingValid(report=false){copyShipping();const match=zipLookup("ship-");return validFields(shippingFields,report)&&match}
+function canPay(){return !completed&&basket.size>0&&buyerValid()&&shippingValid()&&paymentReady&&config.ready&&selected("mail-yes","mail-no")!==null&&selected("club-yes","club-no")!==null}
+function updateConfirm(){
+ const buyerOK=buyerValid(),shipOK=shippingValid();
+ const missing=[];
+ if(!buyerOK)missing.push("valid ordering information");
+ if(!shipOK)missing.push("valid shipping information");
+ if(!paymentReady)missing.push("review");
+ if(!config.ready)missing.push("secure checkout activation");
+ if(selected("mail-yes","mail-no")===null)missing.push("Garden Fairy Mail choice");
+ if(selected("club-yes","club-no")===null)missing.push("Garden Fairy Club choice");
+ const ok=!completed&&basket.size>0&&!missing.length;
+ $("confirm").disabled=!ok;
+ $("confirm-help").setAttribute("data-ready",ok?"yes":"no");
+ $("confirm-help").textContent=ok?"Ready! Continue to Stripe to review and pay securely.":completed?"Opening secure payment…":"Still needed: "+missing.join("; ")+". Either Yes or No is fine.";
+ $("confirm").textContent="Continue to Secure Payment";
+ 
+}
+function openStep(n){checkoutStep=n;if(n===3)paymentReady=true;for(let i=1;i<=3;i++){ $("step-"+i).hidden=i!==n;const label=$("step-label-"+i);label.classList.toggle("complete",i<n);if(i===n)label.setAttribute("aria-current","step");else label.removeAttribute("aria-current");}copyShipping();refreshSummary();updateConfirm();document.querySelector("main").scrollTop=0;window.scrollTo(0,0)}
+$("checkout").addEventListener("click",()=>{if(!basket.size)return;update();show("order","Checkout");openStep(1)});
+for(const id of ["return-cart","edit-qty","order-back"])$(id).addEventListener("click",openCart);
+$("zip-suggest").addEventListener("click",()=>useListedCity());
+$("ship-zip-suggest").addEventListener("click",()=>useListedCity("ship-"));
+buyerFields.forEach(k=>{for(const event of ["input","change"])$(k).addEventListener(event,()=>{phoneValid();copyShipping();updateConfirm()})});
+$("same-address").addEventListener("change",()=>{if($("same-address").checked)copyShipping();else shippingFields.forEach(k=>$(k).disabled=false);updateConfirm()});
+shippingFields.forEach(k=>{for(const event of ["input","change"])$(k).addEventListener(event,updateConfirm)});
+$("next-shipping").addEventListener("click",()=>{if(buyerValid(true))openStep(2)});
+$("back-ordering").addEventListener("click",()=>openStep(1));
+$("next-payment").addEventListener("click",()=>{if(!buyerValid()){openStep(1);buyerValid(true);return}if(shippingValid(true))openStep(3)});
+$("back-shipping").addEventListener("click",()=>openStep(2));
+for(const id of ["mail-yes","mail-no","club-yes","club-no"])$(id).addEventListener("change",updateConfirm);
+
+const fields=(prefix,keys)=>Object.fromEntries(keys.map(k=>[k,$(prefix+k).value.trim()]));
+const secureToken=()=>Array.from(crypto.getRandomValues(new Uint8Array(32)),v=>v.toString(16).padStart(2,"0")).join("");
+let attempt=null, fingerprint=null;
+$("order").addEventListener("submit",async e=>{
+ e.preventDefault();if(checkoutStep!==3||!canPay()||$("confirm").disabled)return;
+ const data={items:Array.from(basket,([sku,quantity])=>({sku,quantity})),buyer:fields("",buyerFields),shipping:fields("ship-",addressFields),sameAddress:$("same-address").checked,mail:$("mail-yes").checked,club:$("club-yes").checked,savePayment:$("save-payment").checked};
+ const key=JSON.stringify(data);
+ if(key!==fingerprint||!attempt){fingerprint=key;attempt={attempt:crypto.randomUUID(),token:secureToken()}}
+ completed=true;updateConfirm();$("pay-error").hidden=true;
+ try{
+   const r=await fetch(API+"checkout",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({...data,...attempt})});
+   const response=await r.json();
+   if(!r.ok)throw Error(response.error||"Unable to open secure payment.");
+   const next=new URL(response.url);if(next.protocol!=="https:"||next.hostname!=="checkout.stripe.com")throw Error("Invalid payment page.");
+   location.assign(next.href);
+ }catch(e){completed=false;attempt=null;updateConfirm();$("pay-error").textContent=e.message||"Unable to open secure payment. Please try again."; $("pay-error").hidden=false;}
+});
+$("again").addEventListener("click",()=>location.assign("/"));
+const query=new URLSearchParams(location.search);
+if(query.has("add")){setQuantity("rosie",Math.min(10,getCart()+1));history.replaceState(null,"","/order.html")}
+else setQuantity("rosie",getCart());
+document.querySelectorAll(".price del,.special").forEach(el=>el.hidden=!config.promo);
+document.querySelector(".price strong").textContent=money(config.unit);
+for(const k of ["cart-discount","discount"])$(k).parentElement.hidden=!config.promo;
+update();openStep(1);openCart();
+if(query.has("cancel"))storeStatus.textContent="Payment was canceled. Your cart is still here.";
+if(query.has("session_id")&&query.has("order")){
+ const input={session:query.get("session_id"),id:query.get("order"),token:location.hash.slice(1)};
+ show("done","Order Confirmation");
+ $("done-title").textContent="Checking your payment…";
+ document.querySelector(".success-mark").hidden=true;
+ $("confirmation-message").textContent="Please wait while we verify your Stripe payment.";
+ $("again").hidden=true;
+ try{
+   const r=await fetch(API+"status",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(input)});
+   const o=await r.json();if(!r.ok)throw Error(o.error||"Unable to verify payment.");
+   if(o.status!=="paid")throw Error("We have not yet received a completed payment. Refresh this page shortly to check again.");
+   history.replaceState(null,"","/order.html");
+   basket.clear();try{sessionStorage.removeItem(cartKey)}catch{}
+   $("done-title").textContent="Thank you for visiting Blossom Garden!";
+   document.querySelector(".success-mark").hidden=false;
+   $("confirmation-message").textContent=o.live?"Your payment is confirmed. "+(o.review?"We will review your shipping address before preparing your order.":"We’re preparing your order."):"Sandbox payment confirmed. No real money was charged.";
+   $("number").textContent=o.id.toUpperCase();$("ditem").textContent=o.quantity+" book"+(o.quantity===1?"":"s");$("dtotal").textContent="Paid: "+money(o.total);$("deta").textContent=o.eta||"To be confirmed";$("demail").textContent=o.live?"Order details are being prepared for email delivery.":"This was a sandbox order.";
+ }catch(e){$("done-title").textContent="Payment verification pending";$("confirmation-message").textContent=e.message+" Do not make a second payment if Stripe already charged you."; }
+ finally{$("again").hidden=false;}
+}
+})().catch(()=>{document.getElementById("store-status").textContent="Checkout could not be loaded. Please refresh the page.";document.getElementById("checkout").disabled=true;});
+</script></body></html>
