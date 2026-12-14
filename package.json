@@ -1,0 +1,15 @@
+{
+  "name": "blossom-garden-fairies-store",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@netlify/blobs": "10.7.13"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node test-store.mjs"
+  }
+}
